@@ -1,7 +1,7 @@
 {
   "name": "podhum",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Block distractions, not the internet. A calm, private, context-aware website blocker for Chrome.",
   "type": "module",
   "scripts": {
