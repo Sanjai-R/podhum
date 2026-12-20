@@ -19,7 +19,7 @@ for (const name of ['index.html', 'privacy.html', 'sitemap.xml', 'robots.txt']) 
     if (name === 'index.html') {
       contents = contents.replace(/^.*<link rel="canonical".*\n/gm, '');
       contents = contents.replace(/^.*<meta property="og:(url|image)".*\n/gm, '');
-      contents = contents.replace(/,\n        "url": "https:\/\/podhum\.example\/"/, '');
+      contents = contents.replace(/,\s*"url": "https:\/\/podhum\.example\/"/, '');
     }
     if (name === 'privacy.html') contents = contents.replace(/^.*<link rel="canonical".*\n/gm, '');
     if (name === 'sitemap.xml') contents = ''; // No sitemap with made-up URLs.
