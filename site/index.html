@@ -19,8 +19,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="styles.css" />
-    <meta name="theme-color" content="#f3f3ed" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141714" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf8ef" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Podhum" />
@@ -50,63 +49,203 @@
     </script>
   </head>
   <body class="landing">
-    <header class="mast">
-      <div class="wrap">
-        <a class="brand" href="index.html" aria-label="Podhum home"><img src="assets/img/icon-128.png" width="32" height="32" alt="" />podhum.</a>
-        <nav aria-label="Main"><a href="#how">How it works</a><a href="#get">Install Podhum ↓</a></nav>
-      </div>
+    <header class="mast wrap">
+      <a class="brand" href="./" aria-label="Podhum home">
+        <img src="assets/img/icon-128.png" width="36" height="36" alt="" />podhum.
+      </a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#get">Install</a>
+        <a href="privacy.html" class="privacy-link">Privacy</a>
+        <a href="https://github.com/Sanjai-R/podhum" class="repo"
+          >GitHub
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+            <path d="M3 13 13 3M4 3h9v9" />
+          </svg>
+        </a>
+      </nav>
     </header>
     <main>
-      <section class="opening">
-        <div class="wrap opening-grid">
-          <div>
-            <h1>Keep the site.<br />Skip the feed.</h1>
-            <p>Podhum is a free browser extension that lets you block just the part of a website you keep getting pulled into.</p>
-            <a class="action" href="#get">Get Podhum ↓</a>
+      <section class="opening wrap">
+        <div class="intro">
+          <h1>
+            Enough<br /><span
+              >scrolling.<svg viewBox="0 0 358 27" aria-hidden="true">
+                <path
+                  d="M3 19Q112 -4 297 6L351 12 Q360 14 350 15Q178 5 6 24L1 23Z M35 24Q196 6 308 18Q137 13 35 26Z"
+                /></svg
+            ></span>
+          </h1>
+          <p>
+            Podhum is a free browser extension that lets you block a whole website or just one part,
+            like YouTube Shorts.
+          </p>
+          <div class="actions">
+            <a class="download" href="podhum.zip" download>
+              <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+              </svg>
+              Download Podhum
+            </a>
+            <a class="guide" href="#get"
+              >Install guide
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M8 1v13m-5-5 5 5 5-5" /></svg
+            ></a>
           </div>
-          <fieldset class="sample">
-            <legend>Try a block rule</legend>
-            <div class="choices">
-              <label><input type="radio" name="example" value="youtube" checked />YouTube</label>
-              <label><input type="radio" name="example" value="linkedin" />LinkedIn</label>
-            </div>
-            <div class="example youtube">
-              <p>Block Shorts</p>
-              <dl><dt>Blocked</dt><dd>youtube.com<strong>/shorts</strong></dd><dt>Still open</dt><dd>Videos, channels and search</dd></dl>
-            </div>
-            <div class="example linkedin">
-              <p>Block the feed</p>
-              <dl><dt>Blocked</dt><dd>linkedin.com<strong>/feed</strong></dd><dt>Still open</dt><dd>Messages, jobs and profiles</dd></dl>
-            </div>
-          </fieldset>
+          <p class="support">For Chrome, Brave and Edge on desktop.</p>
         </div>
+        <img
+          class="cat"
+          src="assets/img/cat.webp"
+          alt="An orange tabby asleep across a laptop keyboard."
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+        />
       </section>
-      <section id="how" class="pause wrap">
+
+      <section id="how" class="chapter wrap">
         <div>
-          <h2>What happens when you open Shorts?</h2>
-          <p>Before the feed loads, Podhum brings up a focus page. Close the tab or return to what you were doing.</p>
-          <p class="translation"><span lang="ta">போதும்</span> means “enough” in Tamil.</p>
+          <h2>How it works</h2>
+          <p>
+            Want YouTube without Shorts? Open a Short, click Podhum and choose
+            <strong>Block only this path</strong>. Search, channels and regular videos still work.
+          </p>
+          <p>Next time you open Shorts, a quiet reminder takes the place of the feed.</p>
+          <details class="preview">
+            <summary>See the reminder</summary>
+            <picture>
+              <source srcset="assets/img/focus-dark.png" media="(prefers-color-scheme: dark)" />
+              <img
+                src="assets/img/focus-light.png"
+                width="2560"
+                height="1440"
+                loading="lazy"
+                alt="Podhum’s focus page replaces YouTube Shorts with a Tanglish reminder and a Return to focus button."
+              />
+            </picture>
+          </details>
         </div>
-        <picture>
-          <source srcset="assets/img/focus-dark.png" media="(prefers-color-scheme: dark)" />
-          <img src="assets/img/focus-light.png" width="2560" height="1440" alt="Podhum’s focus page for YouTube Shorts, with a Tanglish one-liner about Shorts and a Return to focus button." />
-        </picture>
+        <fieldset class="rules">
+          <legend>Try the switches</legend>
+          <label>
+            <svg class="service" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="1" y="6" width="30" height="20" rx="6" fill="#e7271a" />
+              <path d="m13 11 9 5-9 5z" fill="white" />
+            </svg>
+            <span
+              >youtube.com<strong>/shorts</strong
+              ><small
+                ><span class="on">Shorts blocked. Videos still play.</span
+                ><span class="off">Shorts and videos both play.</span></small
+              ></span
+            >
+            <input
+              type="checkbox"
+              role="switch"
+              aria-label="Block YouTube Shorts in this example"
+              checked
+            />
+          </label>
+          <label>
+            <svg class="service" viewBox="0 0 32 32" aria-hidden="true">
+              <rect
+                x="3"
+                y="3"
+                width="26"
+                height="26"
+                rx="7"
+                stroke="#c34065"
+                stroke-width="3"
+                fill="none"
+              />
+              <circle cx="16" cy="16" r="6" fill="none" stroke="#c34065" stroke-width="2.8" />
+              <circle cx="24" cy="8.5" r="1.8" fill="#c34065" />
+            </svg>
+            <span
+              >instagram.com<strong>/reels</strong
+              ><small
+                ><span class="on">Reels tab blocked. Messages stay open.</span
+                ><span class="off">Reels and messages are open.</span></small
+              ></span
+            >
+            <input
+              type="checkbox"
+              role="switch"
+              aria-label="Block the Instagram Reels tab in this example"
+              checked
+            />
+          </label>
+          <label>
+            <svg class="service" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="3" fill="#1169ac" />
+              <circle cx="9" cy="9" r="2.3" fill="white" />
+              <path
+                fill="white"
+                d="M7 13h4v12H7zm7 0h4v1.6c2-3.2 8-2.8 8 3V25h-4v-6.2c0-3.5-4-3.4-4 .1V25h-4z"
+              />
+            </svg>
+            <span
+              >linkedin.com<strong>/feed</strong
+              ><small
+                ><span class="on">Feed blocked. Jobs stay open.</span
+                ><span class="off">Feed and jobs are open.</span></small
+              ></span
+            >
+            <input
+              type="checkbox"
+              role="switch"
+              aria-label="Block the LinkedIn feed in this example"
+            />
+          </label>
+        </fieldset>
       </section>
-      <section id="get" class="setup">
-        <div class="wrap setup-grid">
-          <div><h2>Set up Podhum.</h2><p>For Chrome, Brave and Edge on desktop.</p><a class="action" href="podhum.zip" download>Download Podhum 0.1.1 (.zip)</a></div>
+
+      <section id="get" class="chapter wrap">
+        <div>
+          <h2>Install Podhum</h2>
+          <p>
+            Podhum is open source. You install it from a ZIP file using your browser’s developer
+            mode.
+          </p>
+          <a class="download" href="podhum.zip" download>Download Podhum 0.1.1 (.zip)</a>
+        </div>
+        <div>
           <ol>
-            <li><strong>Unzip the download.</strong><br />Keep the extracted folder on your computer.</li>
-            <li><strong>Open your browser’s extensions page.</strong><br />Turn on Developer mode, then choose Load unpacked.</li>
-            <li><strong>Select the extracted folder.</strong><br />Visit a feed, open Podhum and choose “Block only this path”. To update, replace the files in that same folder, then click Reload on the extensions page.</li>
+            <li>Unzip the download. Keep the folder somewhere permanent.</li>
+            <li>
+              Open <code>chrome://extensions</code>, <code>brave://extensions</code> or
+              <code>edge://extensions</code> in your browser.
+            </li>
+            <li>
+              Turn on <strong>Developer mode</strong>. Choose <strong>Load unpacked</strong> and
+              select the folder containing <code>manifest.json</code>.
+            </li>
           </ol>
+          <details>
+            <summary>How do I update?</summary>
+            <p>
+              Download the latest ZIP. Replace the files in the same folder, then click
+              <strong>Reload</strong> on the extensions page.
+            </p>
+          </details>
+          <details>
+            <summary>What stays private?</summary>
+            <p>
+              Your rules and block counts stay on your device. Podhum asks for access only to sites
+              you block. <a href="privacy.html">Read the privacy policy</a>.
+            </p>
+          </details>
         </div>
       </section>
-      <aside class="footnote wrap">
-        <strong>What stays private?</strong>
-        <p>Your rules and block count stay on your device. Podhum asks for access only to sites you block. <a href="privacy.html">Read the privacy policy</a>.</p>
-      </aside>
     </main>
-    <footer class="site-footer wrap"><span>© 2026 Podhum · <a href="https://github.com/Sanjai-R/podhum">GitHub</a> · <a href="podhum-source.zip" download>Download source (MIT)</a></span><span>Daily quotes from <a href="https://zenquotes.io/">ZenQuotes</a></span></footer>
+    <footer class="site-footer wrap">
+      <span>Podhum (<span lang="ta">போதும்</span>) means “enough” in Tamil.</span>
+      <a href="https://github.com/Sanjai-R/podhum">GitHub</a>
+      <a href="podhum-source.zip" download>Source ZIP (MIT)</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://zenquotes.io/">Quotes by ZenQuotes</a>
+    </footer>
   </body>
 </html>
