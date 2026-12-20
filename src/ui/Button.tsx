@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from 'react';
 
-type Variant = 'primary' | 'secondary' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'text';
 type Size = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -9,17 +9,17 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANTS: Record<Variant, string> = {
-  primary:
-    'bg-accent-strong text-accent-ink shadow-[0_1px_0_rgb(255_255_255/0.18)_inset,0_6px_18px_-6px_var(--ff-glow)] hover:bg-accent active:translate-y-px',
+  primary: 'bg-accent-strong text-accent-ink hover:bg-accent-strong/90 active:translate-y-px',
   secondary:
     'bg-surface-2 text-ink ring-1 ring-line-strong ring-inset hover:bg-surface-3 active:translate-y-px',
   ghost: 'text-ink-2 hover:bg-surface-2 hover:text-ink',
+  text: 'text-accent hover:bg-accent/10',
 };
 
 const SIZES: Record<Size, string> = {
-  sm: 'h-8 px-3 text-[13px] rounded-lg gap-1.5',
-  md: 'h-10 px-4 text-sm rounded-xl gap-2',
-  lg: 'h-12 px-6 text-[15px] rounded-2xl gap-2',
+  sm: 'h-8 px-3 text-[13px] rounded-md gap-1.5',
+  md: 'h-10 px-4 text-sm rounded-lg gap-2',
+  lg: 'h-12 px-6 text-[15px] rounded-lg gap-2',
 };
 
 export function Button({

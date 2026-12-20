@@ -9,7 +9,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none absolute inset-x-4 bottom-14 flex justify-center"
+      className="pointer-events-none absolute inset-x-3 bottom-1.5 flex justify-center"
     >
       {toast && (
         <div

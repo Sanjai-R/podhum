@@ -9,3 +9,4 @@ Short records of decisions that shaped this project: the context, what was chose
 | [0003](0003-per-site-host-permissions.md)                 | Ask for site access per rule, not for all sites                    | Accepted |
 | [0004](0004-local-first-storage-with-validated-schema.md) | Local-first storage, validated with zod, migrated on read          | Accepted |
 | [0005](0005-plain-vite-multi-entry-build.md)              | Plain Vite multi-entry build instead of an extension plugin        | Accepted |
+| [0006](0006-daily-quotes-from-zenquotes.md)               | Daily quotes from ZenQuotes, cached, with a built-in fallback      | Accepted |

@@ -1,6 +1,7 @@
 import { loadState, saveState } from '../shared/storage';
 import { enforceTab } from './enforcement';
 import { applyRules, handleMessage } from './handlers';
+import { refreshQuotes } from './quotes';
 
 /**
  * Background service worker. Chrome stops it after ~30 s idle, so it keeps no state in memory
@@ -27,6 +28,7 @@ async function boot(): Promise<void> {
   await saveState(await loadState());
   await ensureSelfCheckAlarm();
   await applyRules({ enforceTabs: true });
+  await refreshQuotes();
 }
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -38,7 +40,9 @@ chrome.runtime.onStartup.addListener(() => {
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === SELF_CHECK_ALARM) applyRules().catch(logError('self-check'));
+  if (alarm.name !== SELF_CHECK_ALARM) return;
+  applyRules().catch(logError('self-check'));
+  refreshQuotes().catch(logError('quotes'));
 });
 
 // Site access granted (often after the popup closed): enforce right away.

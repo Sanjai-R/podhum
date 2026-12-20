@@ -1,15 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { send } from '../shared/messaging';
 import { findBlockingRule, hostOf, parseBlockedUrl, patternLabel } from '../shared/rules';
 import type { Rule } from '../shared/schema';
 import { loadState } from '../shared/storage';
 import { dayKey } from '../shared/time';
 import { Button } from '../ui/Button';
-import { ArrowLeftIcon } from '../ui/icons';
+import { ArrowLeftIcon, LockIcon, ShieldIcon } from '../ui/icons';
+import { SiteIcon } from '../ui/SiteIcon';
 import { Logo } from '../ui/Logo';
-import { SiteAvatar } from '../ui/SiteAvatar';
-
-const HEADLINES = ['This can wait.', 'Back to what matters.', 'Not right now.', 'Stay with it.'];
+import { QUOTE_CACHE_KEY, QuoteCacheSchema, quoteForDay, type Quote } from '../shared/quotes';
 
 function useRules(): Rule[] | null {
   const [rules, setRules] = useState<Rule[] | null>(null);
@@ -37,6 +36,25 @@ function useTodayBlocks(blockedUrl: string | null): number | null {
   return count;
 }
 
+/**
+ * Today's quote, read from storage only (never waits on the network): from the daily ZenQuotes
+ * batch when cached, else a built-in one.
+ */
+function useQuote(): (Quote & { fromApi: boolean }) | null {
+  const [quote, setQuote] = useState<(Quote & { fromApi: boolean }) | null>(null);
+  useEffect(() => {
+    chrome.storage.local
+      .get(QUOTE_CACHE_KEY)
+      .then((stored) => QuoteCacheSchema.safeParse(stored[QUOTE_CACHE_KEY]))
+      .then((cache) => {
+        const pool = cache.success ? cache.data.quotes : [];
+        setQuote({ ...quoteForDay(pool, dayKey()), fromApi: pool.length > 0 });
+      })
+      .catch(() => setQuote({ ...quoteForDay([], dayKey()), fromApi: false }));
+  }, []);
+  return quote;
+}
+
 async function goToNewTab() {
   const tab = await chrome.tabs.getCurrent();
   if (tab?.id !== undefined) await chrome.tabs.update(tab.id, { url: 'chrome://newtab/' });
@@ -47,88 +65,116 @@ async function closeTab() {
   if (tab?.id !== undefined) await chrome.tabs.remove(tab.id);
 }
 
-function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex items-center justify-between gap-6 py-3 text-sm">
-      <dt className="text-ink-3">{label}</dt>
-      <dd className="truncate text-right font-medium text-ink">{children}</dd>
-    </div>
-  );
-}
-
 export function Banner() {
   const [blockedUrl] = useState(() => parseBlockedUrl(window.location.hash));
-  const [headline] = useState(() => HEADLINES[Math.floor(Math.random() * HEADLINES.length)]);
+  const quote = useQuote();
   const rules = useRules();
   const todayBlocks = useTodayBlocks(blockedUrl);
 
   const host = blockedUrl ? hostOf(blockedUrl) : null;
   const rule = rules && blockedUrl ? findBlockingRule(rules, blockedUrl) : null;
   const unblocked = rules !== null && blockedUrl !== null && rule === null;
+  const protecting = rules?.some((r) => r.enabled && r.kind === 'block') ?? false;
 
   useEffect(() => {
     document.title = host ? `${host} is blocked · Intent` : 'Blocked · Intent';
   }, [host]);
 
   return (
-    <div className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 py-16">
-      <Backdrop />
-
-      <main className="w-full max-w-[460px] animate-rise">
-        <div className="mb-8 flex justify-center">
-          <Logo size={44} className="drop-shadow-[0_10px_30px_var(--ff-glow)]" />
+    <div className="flex min-h-dvh flex-col">
+      <header className="flex items-center justify-between px-6 pt-5 sm:px-8">
+        <div className="flex items-center gap-2.5">
+          <Logo size={32} />
+          <span className="text-lg font-semibold tracking-tight">Intent</span>
         </div>
+        {rules && (
+          <span
+            className={`inline-flex items-center gap-2 text-sm font-medium ${protecting ? 'text-success' : 'text-ink-3'}`}
+          >
+            <span
+              aria-hidden="true"
+              className={`size-2 rounded-full ${protecting ? 'bg-success' : 'bg-ink-3'}`}
+            />
+            {protecting ? 'Protection active' : 'Not protecting'}
+          </span>
+        )}
+      </header>
 
-        <section className="rounded-[28px] bg-surface/80 p-8 shadow-[0_30px_80px_-40px_rgb(0_0_0/0.8)] ring-1 ring-line-strong backdrop-blur-xl ring-inset">
-          {host && (
-            <div className="mb-6 flex justify-center">
-              <span className="inline-flex items-center gap-2.5 rounded-full bg-surface-2 py-1.5 pr-4 pl-1.5 ring-1 ring-line ring-inset">
-                <SiteAvatar host={host} size="sm" />
-                <span className="text-sm font-medium text-ink-2">{host}</span>
-              </span>
+      <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center px-6 py-6">
+        {unblocked ? (
+          <Unblocked host={host ?? 'This site'} url={blockedUrl} />
+        ) : (
+          <>
+            <div className="mx-auto grid size-16 place-items-center rounded-full bg-accent/12 text-accent">
+              <ShieldIcon width={28} height={28} />
             </div>
-          )}
 
-          {unblocked ? (
-            <Unblocked host={host ?? 'This site'} url={blockedUrl} />
-          ) : (
-            <>
-              <h1 className="text-center text-[34px] leading-tight font-semibold tracking-[-0.02em] text-balance">
-                {headline}
-              </h1>
-              <p className="mx-auto mt-3 max-w-[34ch] text-center text-[15px] leading-relaxed text-ink-2">
-                You blocked {host ?? 'this page'} to protect your focus. It will still be here
-                later.
-              </p>
+            <h1 className="mt-6 text-center text-[30px] leading-tight font-semibold tracking-[-0.02em] text-balance">
+              Is this what you intended?
+            </h1>
+            <p className="mt-3 text-center text-base text-ink-2">
+              You chose to stay focused. Let&rsquo;s keep it that way.
+            </p>
 
-              <dl className="mt-8 divide-y divide-line border-y border-line">
-                <Fact label="Blocked by">
-                  {rule ? `${patternLabel(rule)} · ${rule.path ? 'section' : 'whole site'}` : '—'}
-                </Fact>
-                <Fact label="Active">Always on</Fact>
-                <Fact label="Today">
-                  {todayBlocks === null
-                    ? '—'
-                    : `${todayBlocks} ${todayBlocks === 1 ? 'distraction' : 'distractions'} avoided`}
-                </Fact>
-              </dl>
-
-              <div className="mt-8 flex flex-col gap-2.5">
-                <Button size="lg" autoFocus onClick={() => void goToNewTab()}>
-                  <ArrowLeftIcon /> Back to work
-                </Button>
-                <Button size="lg" variant="ghost" onClick={() => void closeTab()}>
-                  Close this tab
-                </Button>
+            {host && (
+              <div className="mt-6 flex justify-center">
+                <span
+                  className="inline-flex max-w-full items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-2"
+                  title={rule ? `Blocked by ${patternLabel(rule)}` : undefined}
+                >
+                  <SiteIcon host={host} pageUrl={blockedUrl ?? undefined} size={20} />
+                  <span className="truncate text-[15px] text-ink">
+                    {rule?.path ? patternLabel(rule) : host}
+                  </span>
+                  <LockIcon className="shrink-0 text-ink-3" width={14} height={14} />
+                </span>
               </div>
-            </>
-          )}
-        </section>
+            )}
 
-        <div className="mt-6 space-y-1 text-center text-xs text-ink-3">
-          {!unblocked && <p>Change rules from the Intent icon in your toolbar.</p>}
-          <p className="text-ink-3/70">Block distractions, not the internet.</p>
-        </div>
+            {quote && (
+              <figure className="mx-auto mt-8 max-w-[440px] text-center">
+                <blockquote className="text-xl leading-snug font-semibold text-balance text-ink italic">
+                  &ldquo;{quote.text}&rdquo;
+                </blockquote>
+                <figcaption className="mt-3 text-sm text-ink-2">
+                  {quote.author}
+                  {quote.fromApi && (
+                    <>
+                      {' · via '}
+                      <a
+                        href="https://zenquotes.io/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline-offset-2 hover:text-ink hover:underline"
+                      >
+                        ZenQuotes
+                      </a>
+                    </>
+                  )}
+                </figcaption>
+              </figure>
+            )}
+
+            <div className="mt-8 flex flex-col gap-2">
+              <Button size="lg" onClick={() => void goToNewTab()}>
+                <ArrowLeftIcon /> Return to focus
+              </Button>
+              <Button size="lg" variant="ghost" onClick={() => void closeTab()}>
+                Close this tab
+              </Button>
+            </div>
+
+            {todayBlocks !== null && (
+              <p className="mt-6 flex items-center justify-center gap-2 border-t border-line pt-6 text-sm text-ink-2">
+                <ShieldIcon className="text-accent" width={16} height={16} />
+                <span>
+                  <span className="font-semibold text-ink tabular-nums">{todayBlocks}</span> blocked{' '}
+                  {todayBlocks === 1 ? 'attempt' : 'attempts'} today
+                </span>
+              </p>
+            )}
+          </>
+        )}
       </main>
     </div>
   );
@@ -137,33 +183,15 @@ export function Banner() {
 function Unblocked({ host, url }: { host: string; url: string | null }) {
   return (
     <div className="text-center">
-      <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em]">
+      <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em] break-words">
         {host} isn&rsquo;t blocked anymore
       </h1>
-      <p className="mt-3 text-[15px] text-ink-2">The rule was turned off or removed.</p>
+      <p className="mt-3 text-base text-ink-2">The rule was turned off or removed.</p>
       {url && (
         <Button size="lg" className="mt-8 w-full" onClick={() => window.location.replace(url)}>
           Continue to {host}
         </Button>
       )}
-    </div>
-  );
-}
-
-function Backdrop() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <div className="absolute top-[-20%] left-1/2 h-[70vh] w-[70vh] -translate-x-1/2 rounded-full bg-glow blur-[120px]" />
-      <div className="absolute right-[-10%] bottom-[-25%] h-[50vh] w-[50vh] rounded-full bg-glow opacity-60 blur-[140px]" />
-      <div
-        className="absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            'linear-gradient(var(--ff-line) 1px, transparent 1px), linear-gradient(90deg, var(--ff-line) 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-          maskImage: 'radial-gradient(ellipse at center, black 20%, transparent 70%)',
-        }}
-      />
     </div>
   );
 }

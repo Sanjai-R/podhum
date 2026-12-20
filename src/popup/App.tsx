@@ -72,48 +72,48 @@ export function App() {
 
   return (
     <div className="relative flex w-[360px] flex-col bg-canvas">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(120%_100%_at_50%_0%,var(--ff-glow),transparent_70%)] opacity-70"
-      />
-
-      <header className="relative flex items-center justify-between px-5 pt-5 pb-4">
+      <header className="flex items-center justify-between px-4 pt-4 pb-3">
         <div className="flex items-center gap-2.5">
-          <Logo size={26} />
-          <span className="text-[15px] font-semibold tracking-tight">Intent</span>
+          <Logo size={28} />
+          <span className="text-base font-semibold tracking-tight">Intent</span>
         </div>
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
-            activeCount > 0 ? 'bg-accent/12 text-accent' : 'bg-surface-2 text-ink-3'
+          className={`inline-flex items-center gap-2 text-[13px] font-medium ${
+            activeCount > 0 ? 'text-success' : 'text-ink-3'
           }`}
+          title={
+            activeCount > 0
+              ? `${activeCount} ${activeCount === 1 ? 'rule' : 'rules'} enforced`
+              : undefined
+          }
         >
-          <ShieldIcon width={13} height={13} />
-          {activeCount > 0 ? `Protecting · ${activeCount}` : 'Not protecting'}
+          <span
+            aria-hidden="true"
+            className={`size-2 rounded-full ${activeCount > 0 ? 'bg-success' : 'bg-ink-3'}`}
+          />
+          {activeCount > 0 ? 'Protection active' : 'Not protecting'}
         </span>
       </header>
 
-      <main className="relative flex flex-col gap-4 px-4 pb-4">
+      <main className="flex flex-col gap-5 px-4 pb-4">
         <CurrentSiteCard
           url={activeTab.url}
-          onBanner={activeTab.onBanner}
           rules={rules}
           onBlock={(input) => block(input)}
           onToggle={toggle}
           onGrantAccess={grantAccess}
         />
 
-        <AddRuleForm onSubmit={block} />
-
-        <section aria-labelledby="rules-heading" className="flex flex-col gap-2">
-          <div className="flex items-baseline justify-between px-1">
-            <h2
-              id="rules-heading"
-              className="text-xs font-semibold tracking-wide text-ink-3 uppercase"
-            >
-              Blocked sites
+        <section aria-labelledby="rules-heading" className="flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <h2 id="rules-heading" className="text-sm font-semibold">
+              Blocked websites
             </h2>
-            <span className="text-xs text-ink-3 tabular-nums">{rules.length}</span>
+            <span className="grid h-6 min-w-6 place-items-center rounded-full bg-surface-2 px-1.5 text-xs font-medium text-ink-2 tabular-nums">
+              {rules.length}
+            </span>
           </div>
+          <AddRuleForm onSubmit={block} />
           {error ? (
             <p className="rounded-xl bg-danger/10 px-3 py-2.5 text-[13px] text-danger">{error}</p>
           ) : (
@@ -128,12 +128,17 @@ export function App() {
         </section>
       </main>
 
-      <footer className="relative flex items-center justify-between border-t border-line px-5 py-3 text-xs text-ink-3">
-        <span>
-          <span className="font-semibold text-ink-2 tabular-nums">{state?.todayBlocks ?? 0}</span>{' '}
-          distractions avoided today
+      <footer className="flex items-center gap-3 border-t border-line px-4 py-3">
+        <span className="grid size-10 place-items-center rounded-lg bg-accent/12 text-accent">
+          <ShieldIcon width={18} height={18} />
         </span>
-        <span>Private · on-device</span>
+        <div className="leading-tight">
+          <p className="text-lg font-semibold text-accent tabular-nums">
+            {state?.todayBlocks ?? 0}
+          </p>
+          <p className="text-[13px] text-ink-3">Blocked attempts today</p>
+        </div>
+        <span className="ml-auto text-xs text-ink-3">Private · on-device</span>
       </footer>
 
       <Toast toast={toast} onDismiss={dismiss} />

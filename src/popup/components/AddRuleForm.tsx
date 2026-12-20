@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
-import { PlusIcon } from '../../ui/icons';
+import { LinkIcon, PlusIcon } from '../../ui/icons';
 
 interface AddRuleFormProps {
   /** Returns an error message, or null when the input was accepted. */
@@ -22,35 +22,36 @@ export function AddRuleForm({ onSubmit }: AddRuleFormProps) {
   return (
     <form onSubmit={handleSubmit} noValidate>
       <div
-        className={`flex items-center gap-2 rounded-xl bg-surface-2 py-1 pr-1 pl-3.5 ring-1 transition ring-inset focus-within:ring-accent/60 ${
-          error ? 'ring-danger/50' : 'ring-line'
+        className={`flex h-11 items-center gap-2.5 rounded-xl border bg-surface pr-1.5 pl-3.5 transition focus-within:border-accent ${
+          error ? 'border-danger' : 'border-line'
         }`}
       >
+        <LinkIcon className="shrink-0 text-ink-3" />
         <input
           value={value}
           onChange={(e) => {
             setValue(e.target.value);
             if (error) setError(null);
           }}
-          placeholder="Add a site or path, e.g. youtube.com/shorts"
+          placeholder="Enter a website or path"
           aria-label="Site or path to block"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           autoComplete="off"
           spellCheck={false}
-          className="h-8 min-w-0 flex-1 bg-transparent text-[13px] text-ink outline-none placeholder:text-ink-3"
+          className="h-full min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-3"
         />
         <button
           type="submit"
           aria-label="Block this site"
           disabled={!value.trim()}
-          className="grid size-8 place-items-center rounded-lg bg-accent-strong text-accent-ink transition hover:bg-accent disabled:bg-surface-3 disabled:text-ink-3"
+          className="grid size-8 place-items-center rounded-lg text-accent transition hover:bg-accent/12 disabled:text-ink-3 disabled:hover:bg-transparent"
         >
           <PlusIcon />
         </button>
       </div>
       {error && (
-        <p id={errorId} role="alert" className="mt-1.5 px-1 text-xs text-danger">
+        <p id={errorId} role="alert" className="mt-1.5 px-1 text-[13px] text-danger">
           {error}
         </p>
       )}

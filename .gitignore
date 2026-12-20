@@ -9,3 +9,6 @@ coverage/
 
 # Local AI tooling config
 .claude/
+
+# Generated reports (e.g. deslopify-ui)
+out/

@@ -1,26 +1,26 @@
-# Intent — Focus Blocker
+# Intent Focus Blocker
 
 > Block distractions, not the internet.
 
-A calm, private Chrome extension that blocks distracting websites, or just the distracting part of them, and replaces them with a focus banner instead of an error page.
+A Chrome extension that blocks distracting websites, or only the section of a site that distracts you, and shows a focus page where the site would have loaded. It runs in Chrome and other Chromium browsers such as Brave.
 
 _"Intent" is a working name._
 
 ## Why
 
-Existing blockers are easy to bypass, block whole platforms when only part is distracting, flash the blocked page before hiding it, paywall basic features, and ask for broad permissions without explaining them. Intent is designed around those complaints; see the [decision records](docs/decisions/).
+People who use website blockers complain that they are easy to bypass, block a whole platform when one feed is the problem, flash the blocked page before hiding it, charge for basic features and ask for access to every site. I built Intent to answer those complaints, and the [decision records](docs/decisions/) explain each choice.
 
 ## Features (Phase 1)
 
-- **One-click blocking** of the current site, or just one section (`youtube.com/shorts`).
-- **No flash:** Chrome redirects blocked navigations before the page loads ([ADR 0002](docs/decisions/0002-blocking-with-declarative-net-request.md)).
-- **Single-page app aware:** catches in-app navigation such as YouTube home → Shorts.
-- **Focus banner** that explains which rule blocked the page and counts distractions avoided today.
-- **Allow rules** that always win over block rules.
-- **Pause, delete, undo** for every rule.
-- **Self-healing:** a 5-minute self-check repairs browser rules if they drift from storage.
-- **Private by design:** no account, no server, no browsing history, site access requested one site at a time ([ADR 0003](docs/decisions/0003-per-site-host-permissions.md)).
-- Dark and light themes that follow the system, keyboard accessible, reduced-motion aware.
+- Block the site you are on with one click, or only one section of it, such as `youtube.com/shorts`.
+- Chrome redirects a blocked page before it loads, so it never flashes on screen ([ADR 0002](docs/decisions/0002-blocking-with-declarative-net-request.md)).
+- Moving inside a single-page app counts too: going from the YouTube home page to Shorts shows the focus page.
+- The focus page names the rule that blocked the site and counts how many times you were stopped today.
+- Allow rules beat block rules, so `youtube.com/feed/subscriptions` can stay open while the rest of YouTube is blocked.
+- You can pause or delete any rule, and undo a delete.
+- Every 5 minutes the extension compares Chrome's rules with its saved rules and repairs any difference.
+- Nothing leaves your device. There is no account or server, the extension never reads your history, and it asks for access one site at a time ([ADR 0003](docs/decisions/0003-per-site-host-permissions.md)).
+- Dark and light themes follow your system setting. Everything works from the keyboard and respects reduced motion.
 
 ## Getting started
 
@@ -37,9 +37,11 @@ Then in Chrome:
 2. Click **Load unpacked** and choose the `dist/` folder.
 3. Pin Intent, open any site, and click **Block**.
 
-For development, `npm run dev` rebuilds on every change. Reload the extension on `chrome://extensions` afterwards.
+In Brave, use `brave://extensions` for the same steps.
 
-To work on UI without loading the extension, run `npm run preview:ui` and open `http://localhost:5173/src/popup/index.html` or `http://localhost:5173/src/banner/index.html#https://reddit.com`. A development-only mock stands in for the Chrome APIs.
+While developing, `npm run dev` rebuilds on every change. Reload the extension on `chrome://extensions` to pick up the new build.
+
+To work on the UI without loading the extension, run `npm run preview:ui` and open `http://localhost:5173/src/popup/index.html` or `http://localhost:5173/src/banner/index.html#https://reddit.com`. A mock of the Chrome APIs, included only in development builds, makes the pages work in a normal tab.
 
 ## Scripts
 
@@ -67,9 +69,9 @@ src/
   dev/          Chrome API mock for UI preview (never shipped)
 ```
 
-- Only the service worker writes state. Pages send typed messages, which are validated with zod before they are handled ([ADR 0004](docs/decisions/0004-local-first-storage-with-validated-schema.md)).
-- Rule matching, regex compilation and state transitions are pure functions, unit tested without Chrome.
-- One Vite config builds all entry points ([ADR 0005](docs/decisions/0005-plain-vite-multi-entry-build.md)).
+- Only the service worker writes state. The popup and banner send typed messages, and the service worker validates each one with zod before handling it ([ADR 0004](docs/decisions/0004-local-first-storage-with-validated-schema.md)).
+- Rule matching, regex compilation and state changes are pure functions, so the unit tests run without Chrome.
+- One Vite config builds the popup, banner and service worker ([ADR 0005](docs/decisions/0005-plain-vite-multi-entry-build.md)).
 
 ## Permissions
 
@@ -79,15 +81,19 @@ src/
 | `declarativeNetRequestWithHostAccess` | Redirect blocked pages to the banner before they load  |
 | `activeTab`                           | Read the current tab's address when you open the popup |
 | `alarms`                              | Run the 5-minute self-check                            |
+| `favicon`                             | Show site icons from the browser's own icon cache      |
+| `https://zenquotes.io/*`              | Fetch the daily batch of quotes for the focus page     |
 | Site access (optional, per site)      | Requested only when you block that site                |
+
+The only network request Intent makes on its own is that once-a-day quote fetch. It sends no cookies, no referrer and nothing about your rules or browsing. Site icons come from the browser's local icon cache, and a small copy of each is kept on your device so blocked sites keep their icon.
 
 ## Roadmap (MVP)
 
-- [x] **Phase 1:** foundation, blocking engine, popup, banner
-- [ ] **Phase 2:** focus timer and daily time limits
-- [ ] **Phase 3:** schedules, site packs, commitment mode, emergency pass
-- [ ] **Phase 4:** dashboard, onboarding, insights, privacy page
-- [ ] **Phase 5:** end-to-end tests, backup and export, Chrome Web Store readiness
+- [x] Phase 1: blocking engine, popup and focus page
+- [ ] Phase 2: focus timer and daily time limits
+- [ ] Phase 3: schedules, site packs, commitment mode and an emergency pass
+- [ ] Phase 4: dashboard, onboarding, insights and a privacy page
+- [ ] Phase 5: end-to-end tests, backup and export, Chrome Web Store listing
 
 ## License
 

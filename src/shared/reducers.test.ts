@@ -66,6 +66,14 @@ describe('recordBlock', () => {
 });
 
 describe('migrate', () => {
+  it('ignores other keys in storage, such as the site icon cache', () => {
+    const state = migrate({
+      ...DEFAULT_STATE,
+      siteIcons: { 'linkedin.com': 'data:image/png;base64,iVBORw0KGgo=' },
+    });
+    expect(state).toEqual(DEFAULT_STATE);
+  });
+
   it('returns defaults for an empty store', () => {
     expect(migrate({})).toEqual(DEFAULT_STATE);
   });
