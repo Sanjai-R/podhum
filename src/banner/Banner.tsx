@@ -77,7 +77,7 @@ export function Banner() {
   const protecting = rules?.some((r) => r.enabled && r.kind === 'block') ?? false;
 
   useEffect(() => {
-    document.title = host ? `${host} is blocked · Intent` : 'Blocked · Intent';
+    document.title = host ? `${host} is blocked · Podhum` : 'Blocked · Podhum';
   }, [host]);
 
   return (
@@ -85,7 +85,7 @@ export function Banner() {
       <header className="flex items-center justify-between px-6 pt-5 sm:px-8">
         <div className="flex items-center gap-2.5">
           <Logo size={32} />
-          <span className="text-lg font-semibold tracking-tight">Intent</span>
+          <span className="font-display text-[26px] leading-none text-accent">podhum.</span>
         </div>
         {rules && (
           <span
@@ -109,11 +109,11 @@ export function Banner() {
               <ShieldIcon width={28} height={28} />
             </div>
 
-            <h1 className="mt-6 text-center text-[30px] leading-tight font-semibold tracking-[-0.02em] text-balance">
-              Is this what you intended?
+            <h1 className="mt-6 text-center font-display text-[36px] leading-[1.1] text-balance">
+              Scroll pannadhu podhum.
             </h1>
             <p className="mt-3 text-center text-base text-ink-2">
-              You chose to stay focused. Let&rsquo;s keep it that way.
+              Enough scrolling. Back to what matters.
             </p>
 
             {host && (
@@ -132,8 +132,8 @@ export function Banner() {
             )}
 
             {quote && (
-              <figure className="mx-auto mt-8 max-w-[440px] text-center">
-                <blockquote className="text-xl leading-snug font-semibold text-balance text-ink italic">
+              <figure className="mx-auto mt-7 max-w-[440px] text-center">
+                <blockquote className="font-display text-[24px] leading-snug text-balance text-ink italic">
                   &ldquo;{quote.text}&rdquo;
                 </blockquote>
                 <figcaption className="mt-3 text-sm text-ink-2">
@@ -155,7 +155,7 @@ export function Banner() {
               </figure>
             )}
 
-            <div className="mt-8 flex flex-col gap-2">
+            <div className="mt-7 flex flex-col gap-2">
               <Button size="lg" onClick={() => void goToNewTab()}>
                 <ArrowLeftIcon /> Return to focus
               </Button>
@@ -183,7 +183,7 @@ export function Banner() {
 function Unblocked({ host, url }: { host: string; url: string | null }) {
   return (
     <div className="text-center">
-      <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em] break-words">
+      <h1 className="font-display text-[36px] leading-[1.1] break-words">
         {host} isn&rsquo;t blocked anymore
       </h1>
       <p className="mt-3 text-base text-ink-2">The rule was turned off or removed.</p>

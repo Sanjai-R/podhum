@@ -1,14 +1,14 @@
-# Intent Focus Blocker
+# Podhum
 
-> Block distractions, not the internet.
+> Scroll pannadhu podhum. Enough scrolling, back to what matters.
 
 A Chrome extension that blocks distracting websites, or only the section of a site that distracts you, and shows a focus page where the site would have loaded. It runs in Chrome and other Chromium browsers such as Brave.
 
-_"Intent" is a working name._
+_Podhum_ (போதும்) is Tamil for "enough". Block distractions, not the internet.
 
 ## Why
 
-People who use website blockers complain that they are easy to bypass, block a whole platform when one feed is the problem, flash the blocked page before hiding it, charge for basic features and ask for access to every site. I built Intent to answer those complaints, and the [decision records](docs/decisions/) explain each choice.
+People who use website blockers complain that they are easy to bypass, block a whole platform when one feed is the problem, flash the blocked page before hiding it, charge for basic features and ask for access to every site. I built Podhum to answer those complaints, and the [decision records](docs/decisions/) explain each choice.
 
 ## Features (Phase 1)
 
@@ -35,7 +35,7 @@ Then in Chrome:
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and choose the `dist/` folder.
-3. Pin Intent, open any site, and click **Block**.
+3. Pin Podhum, open any site, and click **Block**.
 
 In Brave, use `brave://extensions` for the same steps.
 
@@ -85,7 +85,7 @@ src/
 | `https://zenquotes.io/*`              | Fetch the daily batch of quotes for the focus page     |
 | Site access (optional, per site)      | Requested only when you block that site                |
 
-The only network request Intent makes on its own is that once-a-day quote fetch. It sends no cookies, no referrer and nothing about your rules or browsing. Site icons come from the browser's local icon cache, and a small copy of each is kept on your device so blocked sites keep their icon.
+The only network request Podhum makes on its own is that once-a-day quote fetch. It sends no cookies, no referrer and nothing about your rules or browsing. Site icons come from the browser's local icon cache, and a small copy of each is kept on your device so blocked sites keep their icon.
 
 ## Roadmap (MVP)
 

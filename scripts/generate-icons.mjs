@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Renders the extension icon (focus ring on a sage-green tile) to PNG at every size Chrome needs.
+ * Renders the extension icon (focus ring on a forest-green tile) to PNG at every size Chrome needs.
  * Dependency-free: rasterizes with 4x supersampling and writes PNG with node:zlib.
  * Usage: npm run icons
  */
@@ -12,7 +12,7 @@ const OUT_DIR = new URL('../public/icons/', import.meta.url);
 const SUPERSAMPLE = 4;
 
 // Solid brand accent (--ff-accent-strong).
-const TILE = [74, 117, 88];
+const TILE = [72, 119, 91];
 
 /** Coverage and colour of one sample point in unit space (0..1). */
 function sample(x, y) {

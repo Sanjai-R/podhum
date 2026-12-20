@@ -14,7 +14,7 @@ export function Logo({ size = 24, className }: LogoProps) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="24" height="24" rx="7" fill="#4a7558" />
+      <rect width="24" height="24" rx="7" fill="#48775b" />
       <circle cx="12" cy="12" r="5.6" fill="none" stroke="#fff" strokeWidth="1.9" />
       <circle cx="12" cy="12" r="1.9" fill="#fff" />
     </svg>

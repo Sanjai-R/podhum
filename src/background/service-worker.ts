@@ -13,7 +13,7 @@ const SELF_CHECK_ALARM = 'self-check';
 const SELF_CHECK_MINUTES = 5;
 
 function logError(context: string) {
-  return (error: unknown) => console.error(`[intent] ${context}`, error);
+  return (error: unknown) => console.error(`[podhum] ${context}`, error);
 }
 
 async function ensureSelfCheckAlarm(): Promise<void> {

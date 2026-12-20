@@ -1,5 +1,7 @@
+import { useEffect, useRef, useState } from 'react';
 import { patternLabel } from '../../shared/rules';
 import type { RuleView } from '../../shared/schema';
+import { Button } from '../../ui/Button';
 import { KeyIcon } from '../../ui/icons';
 import { SiteIcon } from '../../ui/SiteIcon';
 import { Toggle } from '../../ui/Toggle';
@@ -19,7 +21,20 @@ function describe(rule: RuleView): string {
   return rule.enabled ? scope : `${scope} · Paused`;
 }
 
+/** Rows have a fixed height so the list shows whole rows only, never half of one. */
+const ROW_HEIGHT = 56;
+const VISIBLE_ROWS = 3;
+
 export function RuleList({ rules, loading, onToggle, onRemove, onGrantAccess }: RuleListProps) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const [moreBelow, setMoreBelow] = useState(false);
+
+  const updateMoreBelow = () => {
+    const list = listRef.current;
+    if (list) setMoreBelow(list.scrollTop + list.clientHeight < list.scrollHeight - 1);
+  };
+  useEffect(updateMoreBelow, [rules.length, loading]);
+
   if (loading) {
     return (
       <div
@@ -44,44 +59,72 @@ export function RuleList({ rules, loading, onToggle, onRemove, onGrantAccess }: 
   const sorted = [...rules].sort((a, b) => b.createdAt - a.createdAt);
 
   return (
-    <ul className="max-h-[168px] [scrollbar-width:thin] [scrollbar-color:var(--ff-surface-3)_transparent] divide-y divide-line overflow-y-auto">
-      {sorted.map((rule) => {
-        const label = patternLabel(rule);
-        return (
-          <li key={rule.id} className="flex items-center gap-3 py-2.5">
-            <SiteIcon host={rule.host} size={28} muted={!rule.enabled} />
-            <div className="min-w-0 flex-1">
-              <p
-                className={`truncate text-sm font-medium ${rule.enabled ? 'text-ink' : 'text-ink-3'}`}
-                title={label}
-              >
-                {rule.host}
-                {rule.path && (
-                  <span className={rule.enabled ? 'text-ink-2' : 'text-ink-3'}>{rule.path}</span>
-                )}
-              </p>
-              {rule.enabled && !rule.hasAccess ? (
-                <button
-                  type="button"
-                  onClick={() => onGrantAccess(rule)}
-                  className="mt-0.5 inline-flex items-center gap-1 text-left text-[13px] font-medium whitespace-nowrap text-warn hover:underline"
+    <div className="relative overflow-hidden rounded-xl border border-line bg-surface">
+      <ul
+        ref={listRef}
+        onScroll={updateMoreBelow}
+        style={{ maxHeight: ROW_HEIGHT * VISIBLE_ROWS }}
+        className="[scrollbar-width:thin] [scrollbar-color:var(--ff-surface-3)_transparent] divide-y divide-line overflow-y-auto"
+      >
+        {sorted.map((rule) => {
+          const label = patternLabel(rule);
+          const needsAccess = rule.enabled && !rule.hasAccess;
+          return (
+            <li
+              key={rule.id}
+              className="flex items-center gap-3 px-3"
+              style={{ height: ROW_HEIGHT }}
+            >
+              <SiteIcon host={rule.host} size={28} muted={!rule.enabled} />
+              <div className="min-w-0 flex-1">
+                <p
+                  className={`truncate text-sm font-medium ${rule.enabled ? 'text-ink' : 'text-ink-3'}`}
+                  title={label}
                 >
-                  <KeyIcon width={12} height={12} />
-                  Allow access to enforce
-                </button>
+                  {rule.host}
+                  {rule.path && (
+                    <span className={rule.enabled ? 'text-ink-2' : 'text-ink-3'}>{rule.path}</span>
+                  )}
+                </p>
+                {needsAccess ? (
+                  <p className="mt-0.5 inline-flex items-center gap-1 text-[13px] text-warn">
+                    <KeyIcon width={12} height={12} />
+                    Not blocked yet
+                  </p>
+                ) : (
+                  <p className="mt-0.5 text-[13px] text-ink-3">{describe(rule)}</p>
+                )}
+              </div>
+              {needsAccess ? (
+                // A switch that is "on" would suggest the site is already blocked; it is not until the
+                // browser grants access, so offer that step instead.
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => onGrantAccess(rule)}
+                  aria-label={`Allow Podhum to block ${label}`}
+                  title="Podhum needs access to this site to block it"
+                >
+                  Allow
+                </Button>
               ) : (
-                <p className="mt-0.5 text-[13px] text-ink-3">{describe(rule)}</p>
+                <Toggle
+                  checked={rule.enabled}
+                  onChange={(enabled) => onToggle(rule, enabled)}
+                  label={`Block ${label}`}
+                />
               )}
-            </div>
-            <Toggle
-              checked={rule.enabled}
-              onChange={(enabled) => onToggle(rule, enabled)}
-              label={`Block ${label}`}
-            />
-            <RuleMenu label={label} onRemove={() => onRemove(rule)} />
-          </li>
-        );
-      })}
-    </ul>
+              <RuleMenu label={label} onRemove={() => onRemove(rule)} />
+            </li>
+          );
+        })}
+      </ul>
+      {moreBelow && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-surface to-transparent"
+        />
+      )}
+    </div>
   );
 }

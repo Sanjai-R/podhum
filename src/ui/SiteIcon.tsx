@@ -53,7 +53,7 @@ let references: Promise<References> | null = null;
 interface References {
   /** What the browser returns when it has no icon for a page. */
   fallback: string | null;
-  /** Intent's own icon, which the browser can wrongly hold for an address that was blocked. */
+  /** Podhum's own icon, which the browser can wrongly hold for an address that was blocked. */
   own: Shape;
 }
 
@@ -67,8 +67,8 @@ function faviconUrl(pageUrl: string): string {
 /**
  * The browser's icon cache answers only exact page addresses (https://www.linkedin.com/feed/,
  * not linkedin.com) and returns a default globe instead of an error. So try the current tab, then
- * the site's home page, skipping the default image and Intent's own icon. Older versions gave the
- * block page Intent's icon, and the browser saved it under each blocked address.
+ * the site's home page, skipping the default image and Podhum's own icon. Older versions gave the
+ * block page Podhum's icon, and the browser saved it under each blocked address.
  */
 async function resolveIcon(host: string, pageUrl: string | undefined): Promise<string | null> {
   const cached = pageUrl ? undefined : cache.get(host);
@@ -108,7 +108,7 @@ interface Drawn {
   dataUrl: string;
   /** Exact pixels, to spot the browser's default image. */
   print: string;
-  /** Outline and white marks, to spot Intent's icon in any of its past colours. */
+  /** Outline and white marks, to spot Podhum's icon in any of its past colours. */
   shape: Shape;
 }
 

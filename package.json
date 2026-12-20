@@ -1,5 +1,5 @@
 {
-  "name": "intent-focus-blocker",
+  "name": "podhum",
   "private": true,
   "version": "0.1.0",
   "description": "Block distractions, not the internet. A calm, private, context-aware website blocker for Chrome.",
@@ -21,7 +21,8 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"

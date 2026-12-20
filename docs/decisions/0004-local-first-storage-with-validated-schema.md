@@ -20,4 +20,4 @@ Reviews of existing blockers cite settings that disappear after updates (PRD P30
 - zod adds about 25 KB gzipped, shared by the worker and the pages.
 - A new schema version needs a migration step in `migrate()` and a test.
 - Stats are pruned after 90 days, and no browsing history is stored.
-- Cross-device sync (Phase 5) can back up through the user's own Chrome profile with `chrome.storage.sync`, still without an Intent account.
+- Cross-device sync (Phase 5) can back up through the user's own Chrome profile with `chrome.storage.sync`, still without a Podhum account.

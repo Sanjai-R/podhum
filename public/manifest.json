@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Intent Focus Blocker",
-  "short_name": "Intent",
+  "name": "Podhum: Website Blocker for Focus",
+  "short_name": "Podhum",
   "version": "0.1.0",
   "description": "Block distracting sites, or only the part that distracts you, like youtube.com/shorts. No account, no tracking.",
   "minimum_chrome_version": "116",
@@ -12,7 +12,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "Intent",
+    "default_title": "Podhum",
     "default_popup": "src/popup/index.html",
     "default_icon": {
       "16": "icons/icon-16.png",

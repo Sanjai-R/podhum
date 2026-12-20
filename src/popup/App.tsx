@@ -75,7 +75,7 @@ export function App() {
       <header className="flex items-center justify-between px-4 pt-4 pb-3">
         <div className="flex items-center gap-2.5">
           <Logo size={28} />
-          <span className="text-base font-semibold tracking-tight">Intent</span>
+          <span className="font-display text-[22px] leading-none text-accent">podhum.</span>
         </div>
         <span
           className={`inline-flex items-center gap-2 text-[13px] font-medium ${

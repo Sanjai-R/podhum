@@ -1,24 +1,27 @@
-@import '@fontsource-variable/inter';
+/* Fonts ship inside the extension: no font requests, works offline. */
+@import '@fontsource-variable/geist';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
 @import 'tailwindcss';
 
 /*
- * Design tokens ("Sage" theme). Semantic names (canvas, surface, ink, accent) instead of raw colours,
+ * Design tokens: "Forest" (dark) and "Paper" (light). Semantic names (canvas, surface, ink, accent) instead of raw colours,
  * so light and dark themes swap values without touching components.
  * Dark-first; light follows the operating system setting.
  */
 :root {
   color-scheme: dark;
-  --ff-canvas: #101311;
-  --ff-surface: #171b18;
-  --ff-surface-2: #1e231f;
-  --ff-surface-3: #282e29;
-  --ff-line: #2a302b;
-  --ff-line-strong: #384039;
-  --ff-ink: #eef1ee;
-  --ff-ink-2: #b6beb6;
-  --ff-ink-3: #8f978f;
+  --ff-canvas: #141714;
+  --ff-surface: #1c211c;
+  --ff-surface-2: #232923;
+  --ff-surface-3: #2c332c;
+  --ff-line: #2d352d;
+  --ff-line-strong: #3b453b;
+  --ff-ink: #e4e8df;
+  --ff-ink-2: #c5cbbf;
+  --ff-ink-3: #a5ac9f;
   --ff-accent: #8fbf9c;
-  --ff-accent-strong: #4a7558;
+  --ff-accent-strong: #48775b;
   --ff-accent-ink: #ffffff;
   --ff-success: #4ade80;
   --ff-warn: #f2b84b;
@@ -28,17 +31,17 @@
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --ff-canvas: #f4f5f1;
+    --ff-canvas: #f3f3ed;
     --ff-surface: #ffffff;
-    --ff-surface-2: #eef0ea;
-    --ff-surface-3: #e3e6df;
-    --ff-line: #e3e6df;
-    --ff-line-strong: #d2d7cd;
-    --ff-ink: #151a16;
-    --ff-ink-2: #4a524b;
-    --ff-ink-3: #646b63;
-    --ff-accent: #3c6a4c;
-    --ff-accent-strong: #3f6b4f;
+    --ff-surface-2: #ecede6;
+    --ff-surface-3: #e3e5dc;
+    --ff-line: #dddfd7;
+    --ff-line-strong: #cbcec3;
+    --ff-ink: #222820;
+    --ff-ink-2: #4a5148;
+    --ff-ink-3: #5f665c;
+    --ff-accent: #3c644d;
+    --ff-accent-strong: #3c644d;
     --ff-success: #15803d;
     --ff-warn: #94600f;
     --ff-danger: #d64545;
@@ -47,8 +50,10 @@
 
 @theme inline {
   --font-sans:
-    'Inter Variable', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui,
+    'Geist Variable', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui,
     sans-serif;
+  /* Editorial serif for the big moments only: wordmark, block page heading, quote. One weight. */
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
 
   --color-canvas: var(--ff-canvas);
   --color-surface: var(--ff-surface);
@@ -84,9 +89,6 @@
 
 @layer base {
   html {
-    font-feature-settings:
-      'cv11' 1,
-      'ss01' 1;
     -webkit-font-smoothing: antialiased;
   }
 
