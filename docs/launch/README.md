@@ -11,12 +11,6 @@ Everything the Chrome Web Store submission and the website need, kept next to th
 | [store/](store/)                                             | Store screenshots (1280×800), small promo tile (440×280), social image  |
 | [../../site/](../../site/)                                   | One-page website with the privacy policy                                |
 
-## Before submitting
+## Publish the website
 
-- [ ] Decide the contact email and replace `TODO-contact@example.com` in the privacy policy and on the website.
-- [ ] Decide the domain (podhum.in, podhum.co and getpodhum.com were free on 2026-12-20) and replace `https://podhum.example` in `site/`.
-- [ ] Publish the repository (or decide not to) and replace `TODO-github-url` on the website and in the store description.
-- [ ] Put the site online (GitHub Pages works: it is plain HTML) so the privacy policy has a public URL.
-- [ ] Register a Chrome Web Store developer account (one-time US$5 fee, done by you).
-- [ ] Upload `dist/` as a zip, fill the listing from these files, and choose **Unlisted** for the first release.
-- [ ] After approval, replace the "Add to Chrome" link on the website with the store URL.
+Deploy the repository root to Vercel. The build creates the website, the unpacked extension download, and the MIT-licensed source download in `site-dist/`. Set `SITE_URL` to use a custom domain.

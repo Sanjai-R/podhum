@@ -6,12 +6,13 @@ import { defineConfig } from 'vitest/config';
 const fromRoot = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 /**
- * One Vite build, three entry points (see docs/decisions/0005-plain-vite-multi-entry-build.md):
+ * One Vite build, four entry points (see docs/decisions/0005-plain-vite-multi-entry-build.md):
  * - popup:          the toolbar popup page
  * - banner:         the page shown in place of a blocked site
+ * - options:        the settings page (chrome://extensions > Options, or the popup's gear)
  * - service-worker: the background script; must be emitted at a fixed path for the manifest
  *
- * public/manifest.json and public/icons are copied to dist/ unchanged.
+ * public/ (manifest, icons, theme.js, licenses) is copied to dist/ unchanged.
  */
 export default defineConfig({
   plugins: [react(), tailwindcss()],
@@ -25,6 +26,7 @@ export default defineConfig({
       input: {
         popup: fromRoot('src/popup/index.html'),
         banner: fromRoot('src/banner/index.html'),
+        options: fromRoot('src/options/index.html'),
         'service-worker': fromRoot('src/background/service-worker.ts'),
       },
       output: {

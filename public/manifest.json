@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Podhum: Website Blocker for Focus",
+  "name": "Podhum — Website Blocker for Focus",
   "short_name": "Podhum",
   "version": "0.1.0",
   "description": "Block distracting sites, or only the part that distracts you, like youtube.com/shorts. No account, no tracking.",
@@ -18,6 +18,10 @@
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"
     }
+  },
+  "options_ui": {
+    "page": "src/options/index.html",
+    "open_in_tab": true
   },
   "background": {
     "service_worker": "service-worker.js",

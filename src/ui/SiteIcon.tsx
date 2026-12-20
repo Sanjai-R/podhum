@@ -53,8 +53,11 @@ let references: Promise<References> | null = null;
 interface References {
   /** What the browser returns when it has no icon for a page. */
   fallback: string | null;
-  /** Podhum's own icon, which the browser can wrongly hold for an address that was blocked. */
-  own: Shape;
+  /**
+   * Podhum's own icons, current and retired, which the browser can wrongly hold for an address
+   * that was blocked.
+   */
+  own: Shape[];
 }
 
 function faviconUrl(pageUrl: string): string {
@@ -82,7 +85,8 @@ async function resolveIcon(host: string, pageUrl: string | undefined): Promise<s
   let found: string | null = null;
   for (const page of new Set(candidates.filter((c): c is string => Boolean(c)))) {
     const icon = await draw(faviconUrl(page));
-    if (!icon || icon.print === fallback || sameShape(icon.shape, own)) continue;
+    if (!icon || icon.print === fallback || own.some((shape) => sameShape(icon.shape, shape)))
+      continue;
     found = icon.dataUrl;
     break;
   }
@@ -98,7 +102,34 @@ async function loadReferences(): Promise<References> {
     draw(faviconUrl('https://favicon-default.invalid/')),
     draw(chrome.runtime.getURL('/icons/icon-32.png')),
   ]);
-  return { fallback: fallback?.print ?? null, own: own?.shape ?? [] };
+  const shapes = [own?.shape, retiredRingShape()].filter((s): s is Shape => Boolean(s));
+  return { fallback: fallback?.print ?? null, own: shapes };
+}
+
+/**
+ * The icon before the pause mark: a white ring and dot on a coloured tile. Older versions put it
+ * on the block page, so browsers may still hold it for addresses blocked back then.
+ */
+function retiredRingShape(): Shape | null {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 16;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) return null;
+  context.scale(16 / 24, 16 / 24);
+  context.fillStyle = '#48775b';
+  context.beginPath();
+  context.roundRect(0, 0, 24, 24, 7);
+  context.fill();
+  context.strokeStyle = '#ffffff';
+  context.lineWidth = 1.9;
+  context.beginPath();
+  context.arc(12, 12, 5.6, 0, Math.PI * 2);
+  context.stroke();
+  context.fillStyle = '#ffffff';
+  context.beginPath();
+  context.arc(12, 12, 1.9, 0, Math.PI * 2);
+  context.fill();
+  return shapeOf(context.getImageData(0, 0, 16, 16).data);
 }
 
 /** Each pixel of a 16px copy: 0 transparent, 1 coloured, 2 near-white. */

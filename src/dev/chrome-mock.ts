@@ -18,6 +18,7 @@ function event() {
  * Query parameters shape the scenario:
  *   ?tab=https://www.youtube.com/watch?v=1   URL of the "active tab" in the popup
  *   ?empty                                   start with no rules
+ *   ?style=motivational                      message style (default: tanglish)
  */
 export function createChromeMock() {
   const params = new URLSearchParams(window.location.search);
@@ -29,6 +30,10 @@ export function createChromeMock() {
         schemaVersion: 1,
         nextRuleId: 5,
         stats: { [dayKey()]: { blocks: 7 } },
+        settings: {
+          messageStyle: params.get('style') === 'motivational' ? 'motivational' : 'tanglish',
+          theme: 'system',
+        },
         rules: [
           {
             id: 1,
@@ -71,6 +76,9 @@ export function createChromeMock() {
       sendMessage: async (message: unknown) => {
         const { handleMessage } = await import('../background/handlers');
         return handleMessage(message);
+      },
+      openOptionsPage: async () => {
+        window.location.href = '/src/options/index.html';
       },
     },
     storage: {

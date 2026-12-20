@@ -8,7 +8,8 @@ import { Button } from '../ui/Button';
 import { ArrowLeftIcon, LockIcon, ShieldIcon } from '../ui/icons';
 import { SiteIcon } from '../ui/SiteIcon';
 import { Logo } from '../ui/Logo';
-import { QUOTE_CACHE_KEY, QuoteCacheSchema, quoteForDay, type Quote } from '../shared/quotes';
+import { nextMessage } from '../shared/memeMessages';
+import { loadTodaysQuote, type Quote } from '../shared/quotes';
 
 function useRules(): Rule[] | null {
   const [rules, setRules] = useState<Rule[] | null>(null);
@@ -36,23 +37,49 @@ function useTodayBlocks(blockedUrl: string | null): number | null {
   return count;
 }
 
+type BlockMessage =
+  { kind: 'quote'; quote: Quote; fromApi: boolean } | { kind: 'tanglish'; text: string };
+
+const SESSION_PREFIX = 'podhum-message:';
+
 /**
- * Today's quote, read from storage only (never waits on the network): from the daily ZenQuotes
- * batch when cached, else a built-in one.
+ * What the page says, in the style chosen in settings. A Tanglish message is kept for this tab
+ * and address, so reloading the block page does not swap it. Reads local storage only.
  */
-function useQuote(): (Quote & { fromApi: boolean }) | null {
-  const [quote, setQuote] = useState<(Quote & { fromApi: boolean }) | null>(null);
+async function loadBlockMessage(host: string, blockedUrl: string): Promise<BlockMessage> {
+  const style = await loadState()
+    .then((state) => state.settings.messageStyle)
+    .catch(() => 'tanglish' as const);
+  if (style === 'motivational') {
+    const { fromApi, ...quote } = await loadTodaysQuote();
+    return { kind: 'quote', quote, fromApi };
+  }
+  const key = SESSION_PREFIX + blockedUrl;
+  try {
+    const kept = sessionStorage.getItem(key);
+    if (kept) return { kind: 'tanglish', text: kept };
+  } catch {
+    // No session storage: pick a new message.
+  }
+  const text = await nextMessage(host);
+  try {
+    sessionStorage.setItem(key, text);
+  } catch {
+    // The message still shows; a reload may pick another.
+  }
+  return { kind: 'tanglish', text };
+}
+
+/** Picks the message once per page, even under StrictMode's double effects. */
+function useBlockMessage(host: string | null, blockedUrl: string | null): BlockMessage | null {
+  const [message, setMessage] = useState<BlockMessage | null>(null);
+  const started = useRef(false);
   useEffect(() => {
-    chrome.storage.local
-      .get(QUOTE_CACHE_KEY)
-      .then((stored) => QuoteCacheSchema.safeParse(stored[QUOTE_CACHE_KEY]))
-      .then((cache) => {
-        const pool = cache.success ? cache.data.quotes : [];
-        setQuote({ ...quoteForDay(pool, dayKey()), fromApi: pool.length > 0 });
-      })
-      .catch(() => setQuote({ ...quoteForDay([], dayKey()), fromApi: false }));
-  }, []);
-  return quote;
+    if (started.current) return;
+    started.current = true;
+    void loadBlockMessage(host ?? '', blockedUrl ?? '').then(setMessage);
+  }, [host, blockedUrl]);
+  return message;
 }
 
 async function goToNewTab() {
@@ -67,11 +94,11 @@ async function closeTab() {
 
 export function Banner() {
   const [blockedUrl] = useState(() => parseBlockedUrl(window.location.hash));
-  const quote = useQuote();
+  const host = blockedUrl ? hostOf(blockedUrl) : null;
+  const message = useBlockMessage(host, blockedUrl);
   const rules = useRules();
   const todayBlocks = useTodayBlocks(blockedUrl);
 
-  const host = blockedUrl ? hostOf(blockedUrl) : null;
   const rule = rules && blockedUrl ? findBlockingRule(rules, blockedUrl) : null;
   const unblocked = rules !== null && blockedUrl !== null && rule === null;
   const protecting = rules?.some((r) => r.enabled && r.kind === 'block') ?? false;
@@ -131,14 +158,20 @@ export function Banner() {
               </div>
             )}
 
-            {quote && (
+            {message?.kind === 'tanglish' && (
+              <p className="mx-auto mt-7 max-w-[440px] text-center font-display text-[24px] leading-snug text-balance text-ink italic">
+                {message.text}
+              </p>
+            )}
+
+            {message?.kind === 'quote' && (
               <figure className="mx-auto mt-7 max-w-[440px] text-center">
                 <blockquote className="font-display text-[24px] leading-snug text-balance text-ink italic">
-                  &ldquo;{quote.text}&rdquo;
+                  &ldquo;{message.quote.text}&rdquo;
                 </blockquote>
                 <figcaption className="mt-3 text-sm text-ink-2">
-                  {quote.author}
-                  {quote.fromApi && (
+                  {message.quote.author}
+                  {message.fromApi && (
                     <>
                       {' · via '}
                       <a

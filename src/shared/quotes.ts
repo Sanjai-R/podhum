@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { dayKey } from './time';
 
 /**
  * Quotes for the block page. The service worker refreshes a batch from ZenQuotes once a day
@@ -78,4 +79,19 @@ export function quoteForDay(pool: readonly Quote[], day: string): Quote {
   let hash = 2166136261; // FNV-1a
   for (const char of day) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
   return list[hash % list.length] ?? FALLBACK_QUOTES[0]!;
+}
+
+/**
+ * Today's quote, from storage only (never waits on the network): from the cached ZenQuotes batch
+ * when there is one, else a built-in quote.
+ */
+export async function loadTodaysQuote(): Promise<Quote & { fromApi: boolean }> {
+  try {
+    const stored = await chrome.storage.local.get(QUOTE_CACHE_KEY);
+    const cache = QuoteCacheSchema.safeParse(stored[QUOTE_CACHE_KEY]);
+    const pool = cache.success ? cache.data.quotes : [];
+    return { ...quoteForDay(pool, dayKey()), fromApi: pool.length > 0 };
+  } catch {
+    return { ...quoteForDay([], dayKey()), fromApi: false };
+  }
 }

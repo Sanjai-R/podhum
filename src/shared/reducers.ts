@@ -1,5 +1,5 @@
 import { parsePattern, samePattern } from './rules';
-import type { Rule, RuleKind, StoredState } from './schema';
+import type { Rule, RuleKind, Settings, StoredState } from './schema';
 import { dayKey, daysAgo } from './time';
 
 /**
@@ -104,4 +104,12 @@ export function recordBlock(state: StoredState, now: Date): Transition<{ todayBl
   stats[today] = { blocks: todayBlocks };
 
   return { state: { ...state, stats }, result: { todayBlocks } };
+}
+
+export function updateSettings(
+  state: StoredState,
+  changes: Partial<Settings>,
+): Transition<{ settings: Settings }> {
+  const settings = { ...state.settings, ...changes };
+  return { state: { ...state, settings }, result: { settings } };
 }

@@ -1,13 +1,14 @@
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const output = 'site-dist';
 await rm(output, { recursive: true, force: true });
-await cp('site', output, { recursive: true });
+await cp('site', output, { recursive: true, filter: (path) => !path.endsWith('.zip') });
 
 // Vercel supplies the deployment URL. SITE_URL overrides it for a custom domain.
-const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const host =
+  process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 const siteUrl = host ? `https://${host.replace(/^https?:\/\//, '').replace(/\/$/, '')}` : null;
 for (const name of ['index.html', 'privacy.html', 'sitemap.xml', 'robots.txt']) {
   const path = join(output, name);
@@ -35,8 +36,8 @@ async function collect(directory) {
     else files.push(relative('dist', path));
   }
 }
+await cp('LICENSE', 'dist/LICENSE');
 await collect('dist');
-await mkdir(output, { recursive: true });
 const zip = spawnSync('zip', ['-q', '-X', join('..', output, 'podhum.zip'), ...files], {
   cwd: 'dist',
   stdio: 'inherit',
@@ -44,3 +45,29 @@ const zip = spawnSync('zip', ['-q', '-X', join('..', output, 'podhum.zip'), ...f
 if (zip.error) throw zip.error;
 if (zip.status !== 0) throw new Error(`zip exited with status ${zip.status}`);
 console.log(`Built ${output}/ with ${files.length} extension files.`);
+
+const sources = [
+  'src',
+  'public',
+  'scripts',
+  'site',
+  'package.json',
+  'package-lock.json',
+  'vite.config.ts',
+  'tsconfig.json',
+  'tsconfig.node.json',
+  'eslint.config.js',
+  'README.md',
+  'LICENSE',
+  'vercel.json',
+  'docs',
+  '.prettierrc.json',
+  '.prettierignore',
+];
+const sourceZip = spawnSync(
+  'zip',
+  ['-qrX', join(output, 'podhum-source.zip'), ...sources, '-x', '*.zip', '*/.DS_Store'],
+  { stdio: 'inherit' },
+);
+if (sourceZip.error) throw sourceZip.error;
+if (sourceZip.status !== 0) throw new Error('Could not package the source code');

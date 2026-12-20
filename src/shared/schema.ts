@@ -29,12 +29,26 @@ export const DailyStatsSchema = z.object({
 });
 export type DailyStats = z.infer<typeof DailyStatsSchema>;
 
+/** What the block page says: inspirational quotes, or Tanglish messages (ADR 0007). */
+export const MessageStyleSchema = z.enum(['motivational', 'tanglish']);
+export type MessageStyle = z.infer<typeof MessageStyleSchema>;
+
+export const ThemeSchema = z.enum(['system', 'light', 'dark']);
+export type Theme = z.infer<typeof ThemeSchema>;
+
+export const SettingsSchema = z.object({
+  messageStyle: MessageStyleSchema,
+  theme: ThemeSchema,
+});
+export type Settings = z.infer<typeof SettingsSchema>;
+
 export const StoredStateSchema = z.object({
   schemaVersion: z.literal(SCHEMA_VERSION),
   rules: z.array(RuleSchema),
   nextRuleId: z.number().int().positive(),
   /** Keyed by local date, "YYYY-MM-DD". */
   stats: z.record(z.string(), DailyStatsSchema),
+  settings: SettingsSchema,
 });
 export type StoredState = z.infer<typeof StoredStateSchema>;
 
@@ -51,6 +65,7 @@ export const MessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('restoreRule'), rule: RuleSchema }),
   z.object({ type: z.literal('setRuleEnabled'), id: ruleId, enabled: z.boolean() }),
   z.object({ type: z.literal('recordBlock'), url: z.string().min(1).max(8192) }),
+  z.object({ type: z.literal('setSettings'), settings: SettingsSchema.partial().strict() }),
 ]);
 export type Message = z.infer<typeof MessageSchema>;
 export type MessageType = Message['type'];
@@ -73,6 +88,7 @@ export interface ResponseMap {
   restoreRule: { rule: Rule };
   setRuleEnabled: { rule: Rule | null };
   recordBlock: { todayBlocks: number };
+  setSettings: { settings: Settings };
 }
 
 export type Result<T> = { ok: true; data: T } | { ok: false; error: string };

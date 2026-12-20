@@ -33,7 +33,3 @@ Podhum does not sell, share or transfer any data, because it does not collect an
 ## Changes
 
 If this policy changes, the new version will be published at this address with a new date. A change that sends any data off your device would be announced in the extension's release notes before it ships.
-
-## Contact
-
-Questions: TODO-contact@example.com
