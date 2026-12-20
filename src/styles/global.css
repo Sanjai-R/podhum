@@ -7,7 +7,7 @@
 /*
  * Design tokens: "Forest" (dark) and "Paper" (light). Semantic names (canvas, surface, ink, accent) instead of raw colours,
  * so light and dark themes swap values without touching components.
- * Dark-first; light follows the operating system setting.
+ * Dark-first; public/theme.js sets data-theme from the saved choice or the operating system.
  */
 :root {
   color-scheme: dark;
@@ -28,24 +28,22 @@
   --ff-danger: #f47174;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --ff-canvas: #f3f3ed;
-    --ff-surface: #ffffff;
-    --ff-surface-2: #ecede6;
-    --ff-surface-3: #e3e5dc;
-    --ff-line: #dddfd7;
-    --ff-line-strong: #cbcec3;
-    --ff-ink: #222820;
-    --ff-ink-2: #4a5148;
-    --ff-ink-3: #5f665c;
-    --ff-accent: #3c644d;
-    --ff-accent-strong: #3c644d;
-    --ff-success: #15803d;
-    --ff-warn: #94600f;
-    --ff-danger: #d64545;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ff-canvas: #f3f3ed;
+  --ff-surface: #ffffff;
+  --ff-surface-2: #ecede6;
+  --ff-surface-3: #e3e5dc;
+  --ff-line: #dddfd7;
+  --ff-line-strong: #cbcec3;
+  --ff-ink: #222820;
+  --ff-ink-2: #4a5148;
+  --ff-ink-3: #5f665c;
+  --ff-accent: #3c644d;
+  --ff-accent-strong: #3c644d;
+  --ff-success: #15803d;
+  --ff-warn: #94600f;
+  --ff-danger: #d64545;
 }
 
 @theme inline {

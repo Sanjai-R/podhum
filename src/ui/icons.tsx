@@ -51,6 +51,13 @@ export const ArrowLeftIcon = (p: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
+export const GearIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Icon {...p}>
+    <path d="M14.53 6.88L16.36 6.42L17.03 8.03L15.41 9L15.41 11L17.03 11.97L16.36 13.58L14.53 13.12L13.12 14.53L13.58 16.36L11.97 17.03L11 15.41L9 15.41L8.03 17.03L6.42 16.36L6.88 14.53L5.47 13.12L3.64 13.58L2.97 11.97L4.59 11L4.59 9L2.97 8.03L3.64 6.42L5.47 6.88L6.88 5.47L6.42 3.64L8.03 2.97L9 4.59L11 4.59L11.97 2.97L13.58 3.64L13.12 5.47Z" />
+    <circle cx="10" cy="10" r="2.3" />
+  </Icon>
+);
+
 export const BanIcon = (p: SVGProps<SVGSVGElement>) => (
   <Icon {...p}>
     <circle cx="10" cy="10" r="6.5" />

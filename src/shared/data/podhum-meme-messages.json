@@ -1,0 +1,414 @@
+{
+  "linkedin.com": [
+    {
+      "template": "Ellarum mass dhaan",
+      "message": "Ellarum LinkedIn-la CEO aagitaanga. Nee mudhalla un pending PR-ah merge pannu."
+    },
+    {
+      "template": "Naanum rowdy dhaan",
+      "message": "Naanum industry leader dhaan nu post podalaam. Aana Jira ticket innum open-ah irukke!"
+    },
+    {
+      "template": "Enna koduma",
+      "message": "Enna koduma sir idhu, avanga promotion post-ku congratulations sonnaalum un task complete aagadhu."
+    },
+    {
+      "template": "Aaha business",
+      "message": "Aaha, thought leader aagura training nadakkudhaa? Mudhalla un meeting notes-ah anuppu."
+    },
+    {
+      "template": "Vandhuttaru",
+      "message": "Vandhuttaru namma networking specialist! Inga 300 connections, office-la oru pending reply."
+    },
+    {
+      "template": "Varum aana varaadhu",
+      "message": "Career growth varum, aana indha feed-ah refresh panninaa mattum varaadhu."
+    },
+    {
+      "template": "Sabaash",
+      "message": "Sabaash! Avan 5 AM-ku ezhundha post-ah padikka nee 11 AM varaikkum scroll pannitta."
+    },
+    {
+      "template": "Interval twist",
+      "message": "Oru promotion post padikka vandha hero, interval-la innorum 40 post like pannittu irukkaaru."
+    },
+    {
+      "template": "Flashback",
+      "message": "Hero-voda flashback: kaalaila focus plan. Present day: strangers-oda career journey research."
+    },
+    {
+      "template": "Mass entry",
+      "message": "Mass entry kudukka company-la work pannanum boss, comment section-la fire emoji podaradhu mattum podhaadhu."
+    },
+    {
+      "template": "Producer counter",
+      "message": "Salary revision-ku budget kekkura producer, work time-ah LinkedIn-ku donate pannittaaru."
+    },
+    {
+      "template": "Saar oru doubt",
+      "message": "Saar, 'building in public' post padikkireenga. Neenga build pannradhu enna, browser history-ah?"
+    },
+    {
+      "template": "Villain reveal",
+      "message": "Un career-ku villain competitor illa. Ovvoru five minutes-um indha feed-ah open panradhu dhaan."
+    },
+    {
+      "template": "Police enquiry",
+      "message": "Evidence clear: resume update panna nu vandhurukka. Moonu per work anniversary celebrate pannirukka."
+    },
+    {
+      "template": "Climax",
+      "message": "Hero climax-la offer letter vaanguvaaru. Nee first assigned task-ah mudichuttu vaa."
+    }
+  ],
+  "instagram.com": [
+    {
+      "template": "Enna koduma",
+      "message": "Enna koduma sir idhu, avanga vacation highlights full-ah paathaachu. Un vacation leave request kooda draft-la dhaan irukku."
+    },
+    {
+      "template": "Naanum influencer dhaan",
+      "message": "Naanum content creator dhaan! Aana create pannadhu moonu hours screen time."
+    },
+    {
+      "template": "Aaha scene",
+      "message": "Aaha, reel number 47! Nee first reel-la sonna 'last one' dialogue romba powerful-ah irundhudhu."
+    },
+    {
+      "template": "Vandhuttaru",
+      "message": "Vandhuttaru namma explore page researcher! Thesis topic: vera yaaro breakfast saaptaanga."
+    },
+    {
+      "template": "Varum aana varaadhu",
+      "message": "Motivation reel-la varum. Un actual workout-la nee vandhaa dhaan change varum."
+    },
+    {
+      "template": "Sabaash",
+      "message": "Sabaash! Avanga morning routine save pannitta. Un morning routine-ah mattum snooze pannitta."
+    },
+    {
+      "template": "Interval twist",
+      "message": "Hero oru message check panna Instagram vandhaan. Interval card: 62 reels later."
+    },
+    {
+      "template": "Flashback",
+      "message": "Flashback-la namma hero phone-ah side-la vechaaru. Director cut pannadhukkulla again reels!"
+    },
+    {
+      "template": "Mass entry",
+      "message": "Slow motion entry reel-ku super. Deadline-ku slow motion-la pona manager-ku pidikkaadhu."
+    },
+    {
+      "template": "Comedy counter",
+      "message": "Avanga feed aesthetic. Namakku pending work realistic. Indha crossover vendamae."
+    },
+    {
+      "template": "Producer counter",
+      "message": "Budget padam edukka kuduthom, hero whole day travel reel paathuttu location scout nu solraaru."
+    },
+    {
+      "template": "Saar oru doubt",
+      "message": "Saar, algorithm un taste-ah purinjiduchu. Nee un to-do list-ah eppo purinjukka pora?"
+    },
+    {
+      "template": "Villain reveal",
+      "message": "Villain oru reel illa. Adutha reel automatically vandha udane surrender panradhu dhaan."
+    },
+    {
+      "template": "Police enquiry",
+      "message": "Gallery-la 200 saved reels. Adhula use pannadhu? Statement kudukka witness kooda illa."
+    },
+    {
+      "template": "Climax",
+      "message": "Climax kiss-ku aprom credits varum. Reels-ku credits-e varaadhu. Nee dhaan exit kudukkanum."
+    }
+  ],
+  "youtube.com": [
+    {
+      "template": "Enna koduma",
+      "message": "Enna koduma sir idhu, five-minute tutorial theda vandha nee now ancient Egypt documentary-la irukka."
+    },
+    {
+      "template": "Naanum cinema fan dhaan",
+      "message": "Naanum cinema fan dhaan! Aana YouTube recommendations full-ah paakuradhu degree course illa."
+    },
+    {
+      "template": "Aaha scene",
+      "message": "Aaha! Thumbnail-la shock face, un deadline-la shock value. Rendum ready."
+    },
+    {
+      "template": "Vandhuttaru",
+      "message": "Vandhuttaru namma 'oru last video' hero! Sequel number 18 running successfully."
+    },
+    {
+      "template": "Varum aana varaadhu",
+      "message": "Andha course-la knowledge varum. Video pause panni code ezhudhunaa dhaan project varum."
+    },
+    {
+      "template": "Sabaash",
+      "message": "Sabaash! Productivity tips 12 video paathaachu. Productivity itself cameo role-la kooda varala."
+    },
+    {
+      "template": "Interval twist",
+      "message": "First half JavaScript tutorial. Second half village cooking. Indha genre change yaar approve pannadhu?"
+    },
+    {
+      "template": "Flashback",
+      "message": "YouTube history rewind panninaa, un focus plan dhaan missing footage."
+    },
+    {
+      "template": "Mass entry",
+      "message": "Hero background music podalaam. Un task start panna background music select panradhe oru task aayiduchu."
+    },
+    {
+      "template": "Comedy counter",
+      "message": "2x speed-la video paatha time save aagum. Adutha naalu video paatha andha savings enga pogum?"
+    },
+    {
+      "template": "Producer counter",
+      "message": "Project-ku two hours budget. Hero ads, sponsor segment, recommendations ellathukkum advance kuduthuttaaru."
+    },
+    {
+      "template": "Saar oru doubt",
+      "message": "Saar, video complete percentage 100. Assignment complete percentage 0. Idhu enna balance sheet?"
+    },
+    {
+      "template": "Villain reveal",
+      "message": "Autoplay villain-ah blame panna easy. Play button press panna kai nammadhu dhaane."
+    },
+    {
+      "template": "Police enquiry",
+      "message": "Search query 'how to fix bug'. Evidence: cricket highlights, movie review, random podcast."
+    },
+    {
+      "template": "Climax",
+      "message": "End screen-la next video irukkum. Un working day-ku end screen varradhukulla tab-ah moodu."
+    }
+  ],
+  "reddit.com": [
+    {
+      "template": "Enna koduma",
+      "message": "Enna koduma sir idhu, un bug-ku solution theda vandha nee strangers-oda family dispute settle panra."
+    },
+    {
+      "template": "Naanum expert dhaan",
+      "message": "Naanum subject expert dhaan! Moonu upvote vandha udane consultancy start pannidaadha."
+    },
+    {
+      "template": "Aaha scene",
+      "message": "Aaha, comment tree-la seven levels deep! Root cause un task-la innum discover aagala."
+    },
+    {
+      "template": "Vandhuttaru",
+      "message": "Vandhuttaru namma advice specialist! Vera orutharoda life plan ready, namma calendar empty."
+    },
+    {
+      "template": "Varum aana varaadhu",
+      "message": "Karma varum. Salary revision-ku karma points convert panna option mattum varaadhu."
+    },
+    {
+      "template": "Sabaash",
+      "message": "Sabaash! Five-year-old argument-la un counter super. Innaikku due aana task?"
+    },
+    {
+      "template": "Interval twist",
+      "message": "Oru technical thread padikka vandha hero, interval-la conspiracy discussion moderator."
+    },
+    {
+      "template": "Flashback",
+      "message": "Flashback: quick solution lookup. Current scene: 'am I the bad guy?' case number eleven."
+    },
+    {
+      "template": "Mass entry",
+      "message": "Anonymous username-la mass dialogue kuduthachu. Daily standup-la progress solla mass evidence enga?"
+    },
+    {
+      "template": "Comedy counter",
+      "message": "TL;DR irundhum complete thread padikkira patience, documentation-ku mattum yen varamaattengudhu?"
+    },
+    {
+      "template": "Producer counter",
+      "message": "Namma project scope small. Reddit discussion scope-la multiverse open pannitta."
+    },
+    {
+      "template": "Saar oru doubt",
+      "message": "Saar, andha stranger-ku relationship advice kuduthinga. Un task-oda relationship status 'pending' dhaane?"
+    },
+    {
+      "template": "Villain reveal",
+      "message": "Villain downvote illa. Downvote vandhadha check panna thirumba login panradhu dhaan."
+    },
+    {
+      "template": "Police enquiry",
+      "message": "Suspect moonu subreddit-la active. Work ticket-la activity timestamp nethu."
+    },
+    {
+      "template": "Climax",
+      "message": "Thread locked aagum varaikkum wait panna venam. Un browser tab-ah neeye lock pannu."
+    }
+  ],
+  "x.com": [
+    {
+      "template": "Enna koduma",
+      "message": "Enna koduma sir idhu, world politics full-ah analyse pannitta. Un inbox-ku reply mattum illa."
+    },
+    {
+      "template": "Naanum mass dhaan",
+      "message": "Naanum mass dhaan nu quote tweet pottaachu. Un actual work-ku audience waiting."
+    },
+    {
+      "template": "Aaha scene",
+      "message": "Aaha, thread war start aayiduchu! Un deadline-ku neutral observer-a irukka permission illa."
+    },
+    {
+      "template": "Vandhuttaru",
+      "message": "Vandhuttaru namma timeline news anchor! Headlines ready, office update mattum missing."
+    },
+    {
+      "template": "Varum aana varaadhu",
+      "message": "Likes varum, retweets varum. Andha argument win panninaa task completion mail varaadhu."
+    },
+    {
+      "template": "Sabaash",
+      "message": "Sabaash! 280 characters-la world problem solve pannitta. Moonu line email-ku mattum draft draft-ah irukku."
+    },
+    {
+      "template": "Interval twist",
+      "message": "Hero latest news check panna vandhaan. Interval-la fan war, climax-la original news-e marandhuttaan."
+    },
+    {
+      "template": "Flashback",
+      "message": "Flashback-la 'quick refresh' nu sonnaaru. Present-la trending topic moonu thadava change aayiduchu."
+    },
+    {
+      "template": "Mass entry",
+      "message": "Un quote tweet-ku entry music nalla irukku. Standup-ku update music enga boss?"
+    },
+    {
+      "template": "Comedy counter",
+      "message": "Internet sandaiku attendance compulsory illa. Office standup-ku dhaan meeting invite vandhirukku."
+    },
+    {
+      "template": "Producer counter",
+      "message": "One-minute news budget-la hero full-day opinion production pannittaaru."
+    },
+    {
+      "template": "Saar oru doubt",
+      "message": "Saar, timeline-la ellaaroda opinion theriyum. Un task ETA mattum confidential-ah?"
+    },
+    {
+      "template": "Villain reveal",
+      "message": "Villain andha random account illa. Reply ellam padikka vendum nu unakku solra curiosity dhaan."
+    },
+    {
+      "template": "Police enquiry",
+      "message": "Notifications off pannirukka. Aana manual refresh footage-la suspect clear-ah theriyuraaru."
+    },
+    {
+      "template": "Climax",
+      "message": "Last reply podra aalu dhaan winner nu endha director sonnaar? Tab moodradhu dhaan un climax."
+    }
+  ],
+  "default": [
+    {
+      "template": "Enna koduma",
+      "message": "Enna koduma sir idhu, block panna sonnadhu neeye. Ippo appeal kekkuradhum neeye."
+    },
+    {
+      "template": "Naanum productive dhaan",
+      "message": "Naanum productive dhaan nu nenacha podhaadhu. Task list-la oru tick aavadhu podu."
+    },
+    {
+      "template": "Aaha scene",
+      "message": "Aaha! Focus mode on pannittu distraction-ku direct entry. Screenplay super."
+    },
+    {
+      "template": "Vandhuttaru",
+      "message": "Vandhuttaru namma 'five minutes only' hero! Indha dialogue-ku naalu sequel vandhaachu."
+    },
+    {
+      "template": "Varum aana varaadhu",
+      "message": "Motivation varum nu wait pannadha. Mudhalla work-ah open pannu, mood appuram varattum."
+    },
+    {
+      "template": "Sabaash",
+      "message": "Sabaash! Website blocker install pannitta. Adhukku vela kudukka ivlo dedication thevai illa."
+    },
+    {
+      "template": "Interval twist",
+      "message": "First half planning, interval scrolling, second half panic. Indha padathoda climax-ah maathu."
+    },
+    {
+      "template": "Flashback",
+      "message": "Kaalaila 'innaikku kandippa productive' nu sonna hero, ippodhaan indha site-ku third visit."
+    },
+    {
+      "template": "Mass entry",
+      "message": "Mass entry-na browser open pannradhu illa, long-pending task-ah close pannradhu."
+    },
+    {
+      "template": "Comedy counter",
+      "message": "Nee un phone-ku rest kuduthutta. Browser-ku mattum overtime kudukkaadha."
+    },
+    {
+      "template": "Producer counter",
+      "message": "Time budget un kaiyila irukku. Indha tab-ku unnecessary advance amount kudukkaadha."
+    },
+    {
+      "template": "Saar oru doubt",
+      "message": "Saar, indha website block pannadhu un future nalladhukku dhaane? Ippo enna counter petition?"
+    },
+    {
+      "template": "Villain reveal",
+      "message": "Villain website illa; mudikka vendiya velaiya vida easy-ah irukkura distraction dhaan."
+    },
+    {
+      "template": "Police enquiry",
+      "message": "Evidence: to-do list open. Browser history growing. Suspect 'just checking' nu statement kuduthaaru."
+    },
+    {
+      "template": "Climax",
+      "message": "Climax-la hero win pannuvaaru. Ippo tab-ah close panninaa un scene-kum happy ending."
+    },
+    {
+      "template": "Director cut",
+      "message": "Cut! Indha scene namma innaikku plan panna schedule-la illa. Adutha task-ku move pannu."
+    },
+    {
+      "template": "Hero introduction",
+      "message": "Hero entry super-ah irukkattum. Oru five-minute task mudichu actual opening scene start pannu."
+    },
+    {
+      "template": "Re-release",
+      "message": "Dei, indha scene morning-e paathom. Adhukkulla re-release yen?"
+    },
+    {
+      "template": "Budget comedy",
+      "message": "Deadline fixed budget; scrolling-ku mattum extra budget illa, thala."
+    },
+    {
+      "template": "Suspense reveal",
+      "message": "Indha tab pinnadi periya twist edhuvum illa. Pending task pinnadi dhaan progress irukku."
+    },
+    {
+      "template": "Courtroom verdict",
+      "message": "Unmaiya othukkonga your honour: break edukka vandhom, break dhaan namma work-ah eduthukkichu."
+    },
+    {
+      "template": "Friend counter",
+      "message": "Machan, un future self-ku konjam support pannu. Indha tab-ku already neraya attention kuduthaachu."
+    },
+    {
+      "template": "Master plan",
+      "message": "Master plan-la task one, task two, task three. Secret-ah 'random browsing' add pannadhu yaaru?"
+    },
+    {
+      "template": "Comeback scene",
+      "message": "Slip aayiduchaa? Parava illa. Mass comeback-ku indha tab-ah moodinaa podhum."
+    },
+    {
+      "template": "End credits",
+      "message": "Scroll pannadhu podhum. Indha scene mudinjiduchu. Velaiya paaru, hero."
+    }
+  ]
+}

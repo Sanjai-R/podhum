@@ -2,7 +2,7 @@ import { send } from '../shared/messaging';
 import { originPattern, parsePattern, patternLabel } from '../shared/rules';
 import type { RuleView } from '../shared/schema';
 import { Logo } from '../ui/Logo';
-import { ShieldIcon } from '../ui/icons';
+import { GearIcon, ShieldIcon } from '../ui/icons';
 import { AddRuleForm } from './components/AddRuleForm';
 import { CurrentSiteCard } from './components/CurrentSiteCard';
 import { RuleList } from './components/RuleList';
@@ -77,22 +77,33 @@ export function App() {
           <Logo size={28} />
           <span className="font-display text-[22px] leading-none text-accent">podhum.</span>
         </div>
-        <span
-          className={`inline-flex items-center gap-2 text-[13px] font-medium ${
-            activeCount > 0 ? 'text-success' : 'text-ink-3'
-          }`}
-          title={
-            activeCount > 0
-              ? `${activeCount} ${activeCount === 1 ? 'rule' : 'rules'} enforced`
-              : undefined
-          }
-        >
+        <div className="flex items-center gap-2">
           <span
-            aria-hidden="true"
-            className={`size-2 rounded-full ${activeCount > 0 ? 'bg-success' : 'bg-ink-3'}`}
-          />
-          {activeCount > 0 ? 'Protection active' : 'Not protecting'}
-        </span>
+            className={`inline-flex items-center gap-2 text-[13px] font-medium ${
+              activeCount > 0 ? 'text-success' : 'text-ink-3'
+            }`}
+            title={
+              activeCount > 0
+                ? `${activeCount} ${activeCount === 1 ? 'rule' : 'rules'} enforced`
+                : undefined
+            }
+          >
+            <span
+              aria-hidden="true"
+              className={`size-2 rounded-full ${activeCount > 0 ? 'bg-success' : 'bg-ink-3'}`}
+            />
+            {activeCount > 0 ? 'Protection active' : 'Not protecting'}
+          </span>
+          <button
+            type="button"
+            onClick={() => void chrome.runtime.openOptionsPage()}
+            aria-label="Settings"
+            title="Settings"
+            className="-mr-1 grid size-7 place-items-center rounded-md text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+          >
+            <GearIcon width={18} height={18} />
+          </button>
+        </div>
       </header>
 
       <main className="flex flex-col gap-5 px-4 pb-4">

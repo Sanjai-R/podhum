@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Podhum — Website Blocker for Focus</title>
+    <meta
+      name="description"
+      content="Block distracting sites, or only the part that distracts you, like youtube.com/shorts. A free, private Chrome extension. No account, no tracking."
+    />
+    <link rel="canonical" href="https://podhum.example/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/img/icon-128.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/instrument-serif-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="theme-color" content="#f3f3ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141714" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Podhum" />
+    <meta property="og:title" content="Podhum — Website Blocker for Focus" />
+    <meta
+      property="og:description"
+      content="Enough scrolling. Back to what matters. A free, private website blocker for Chrome."
+    />
+    <meta property="og:url" content="https://podhum.example/" />
+    <meta property="og:image" content="https://podhum.example/assets/img/social-1200x630.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="podhum. Enough scrolling. Back to what matters." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Podhum",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Brave, Edge",
+        "description": "Block distracting sites, or only the part that distracts you, like youtube.com/shorts. No account, no tracking.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://podhum.example/"
+      }
+    </script>
+  </head>
+  <body class="landing">
+    <header class="mast">
+      <div class="wrap">
+        <a class="brand" href="index.html" aria-label="Podhum home"><img src="assets/img/icon-128.png" width="32" height="32" alt="" />podhum.</a>
+        <nav aria-label="Main"><a href="#how">How it works</a><a href="#get">Install Podhum ↓</a></nav>
+      </div>
+    </header>
+    <main>
+      <section class="opening">
+        <div class="wrap opening-grid">
+          <div>
+            <h1>Keep the site.<br />Skip the feed.</h1>
+            <p>Podhum is a free browser extension that lets you block just the part of a website you keep getting pulled into.</p>
+            <a class="action" href="#get">Get Podhum ↓</a>
+          </div>
+          <fieldset class="sample">
+            <legend>Try a block rule</legend>
+            <div class="choices">
+              <label><input type="radio" name="example" value="youtube" checked />YouTube</label>
+              <label><input type="radio" name="example" value="linkedin" />LinkedIn</label>
+            </div>
+            <div class="example youtube">
+              <p>Block Shorts</p>
+              <dl><dt>Blocked</dt><dd>youtube.com<strong>/shorts</strong></dd><dt>Still open</dt><dd>Videos, channels and search</dd></dl>
+            </div>
+            <div class="example linkedin">
+              <p>Block the feed</p>
+              <dl><dt>Blocked</dt><dd>linkedin.com<strong>/feed</strong></dd><dt>Still open</dt><dd>Messages, jobs and profiles</dd></dl>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+      <section id="how" class="pause wrap">
+        <div>
+          <h2>What happens when you open Shorts?</h2>
+          <p>Before the feed loads, Podhum brings up a focus page. Close the tab or return to what you were doing.</p>
+          <p class="translation"><span lang="ta">போதும்</span> means “enough” in Tamil.</p>
+        </div>
+        <picture>
+          <source srcset="assets/img/focus-dark.png" media="(prefers-color-scheme: dark)" />
+          <img src="assets/img/focus-light.png" width="2560" height="1440" alt="Podhum’s focus page for YouTube Shorts, with a Tanglish one-liner about Shorts and a Return to focus button." />
+        </picture>
+      </section>
+      <section id="get" class="setup">
+        <div class="wrap setup-grid">
+          <div><h2>Set up Podhum.</h2><p>For Chrome, Brave and Edge on desktop.</p><a class="action" href="podhum.zip" download>Download extension (.zip)</a></div>
+          <ol>
+            <li><strong>Unzip the download.</strong><br />Keep the extracted folder on your computer.</li>
+            <li><strong>Open your browser’s extensions page.</strong><br />Turn on Developer mode, then choose Load unpacked.</li>
+            <li><strong>Select the extracted folder.</strong><br />Visit a feed, open Podhum and choose “Block only this path”. To update, replace the files in that same folder, then click Reload on the extensions page.</li>
+          </ol>
+        </div>
+      </section>
+      <aside class="footnote wrap">
+        <strong>What stays private?</strong>
+        <p>Your rules and block count stay on your device. Podhum asks for access only to sites you block. <a href="privacy.html">Read the privacy policy</a>.</p>
+      </aside>
+    </main>
+    <footer class="site-footer wrap"><span>© 2026 Podhum · <a href="https://github.com/Sanjai-R/podhum">GitHub</a> · <a href="podhum-source.zip" download>Download source (MIT)</a></span><span>Daily quotes from <a href="https://zenquotes.io/">ZenQuotes</a></span></footer>
+  </body>
+</html>

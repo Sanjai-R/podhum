@@ -3,7 +3,7 @@ interface LogoProps {
   className?: string;
 }
 
-/** The mark: a focus ring with a centre point, on the accent tile. */
+/** The mark: a pause, "enough for now", on the accent tile. Same geometry as scripts/generate-icons.mjs. */
 export function Logo({ size = 24, className }: LogoProps) {
   return (
     <svg
@@ -15,8 +15,8 @@ export function Logo({ size = 24, className }: LogoProps) {
       focusable="false"
     >
       <rect width="24" height="24" rx="7" fill="#48775b" />
-      <circle cx="12" cy="12" r="5.6" fill="none" stroke="#fff" strokeWidth="1.9" />
-      <circle cx="12" cy="12" r="1.9" fill="#fff" />
+      <rect x="7.5" y="6.75" width="3" height="10.5" rx="1.5" fill="#f3f3ed" />
+      <rect x="13.5" y="6.75" width="3" height="10.5" rx="1.5" fill="#f3f3ed" />
     </svg>
   );
 }

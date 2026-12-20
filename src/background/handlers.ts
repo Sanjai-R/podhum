@@ -87,6 +87,9 @@ async function dispatch(message: Message): Promise<ResponseMap[Message['type']]>
       }
       return mutate((s) => reducers.recordBlock(s, new Date()));
     }
+
+    case 'setSettings':
+      return mutate((s) => reducers.updateSettings(s, message.settings));
   }
 }
 

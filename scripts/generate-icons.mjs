@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Renders the extension icon (focus ring on a forest-green tile) to PNG at every size Chrome needs.
+ * Renders the extension icon (a pause mark on a forest-green tile) to PNG at every size Chrome needs.
  * Dependency-free: rasterizes with 4x supersampling and writes PNG with node:zlib.
  * Usage: npm run icons
  */
@@ -11,8 +11,26 @@ const SIZES = [16, 32, 48, 128];
 const OUT_DIR = new URL('../public/icons/', import.meta.url);
 const SUPERSAMPLE = 4;
 
-// Solid brand accent (--ff-accent-strong).
+// Solid brand accent (--ff-accent-strong) and the Paper colour for the mark.
 const TILE = [72, 119, 91];
+const MARK = [243, 243, 237];
+
+/**
+ * Pause bars in the 24-unit grid of the in-app SVG (src/ui/Logo.tsx). Edges fall on whole pixels at
+ * 16, 32 and 48 px (each bar is 2, 4 and 6 px wide), so the toolbar icon stays sharp.
+ */
+const BARS = [
+  { x1: 7.5, x2: 10.5 },
+  { x1: 13.5, x2: 16.5 },
+].map(({ x1, x2 }) => ({ x1: x1 / 24, x2: x2 / 24, y1: 6.75 / 24, y2: 17.25 / 24 }));
+const BAR_RADIUS = 1.5 / 24;
+
+function inRoundedRect(x, y, { x1, x2, y1, y2 }, r) {
+  if (x < x1 || x > x2 || y < y1 || y > y2) return false;
+  const dx = Math.max(x1 + r - x, 0, x - (x2 - r));
+  const dy = Math.max(y1 + r - y, 0, y - (y2 - r));
+  return dx * dx + dy * dy <= r * r;
+}
 
 /** Coverage and colour of one sample point in unit space (0..1). */
 function sample(x, y) {
@@ -22,13 +40,7 @@ function sample(x, y) {
   const dy = Math.max(r - y, 0, y - (1 - r));
   if (dx * dx + dy * dy > r * r) return null;
 
-  const distance = Math.hypot(x - 0.5, y - 0.5);
-  const ringRadius = 5.6 / 24;
-  const ringHalfWidth = 1.9 / 24 / 2;
-  const dotRadius = 1.9 / 24;
-  if (Math.abs(distance - ringRadius) <= ringHalfWidth || distance <= dotRadius) {
-    return [255, 255, 255];
-  }
+  if (BARS.some((bar) => inRoundedRect(x, y, bar, BAR_RADIUS))) return MARK;
 
   return TILE;
 }
