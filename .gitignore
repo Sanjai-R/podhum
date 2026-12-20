@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.zip
+*.log
+.DS_Store
+.env
+.env.*
+
+# Local AI tooling config
+.claude/

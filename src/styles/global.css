@@ -1,0 +1,119 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Semantic names (canvas, surface, ink, accent) instead of raw colours,
+ * so light and dark themes swap values without touching components.
+ * Dark-first; light follows the operating system setting.
+ */
+:root {
+  color-scheme: dark;
+  --ff-canvas: #0b0c10;
+  --ff-surface: #14161c;
+  --ff-surface-2: #1b1e26;
+  --ff-surface-3: #242833;
+  --ff-line: rgb(255 255 255 / 0.07);
+  --ff-line-strong: rgb(255 255 255 / 0.13);
+  --ff-ink: #f3f4f7;
+  --ff-ink-2: #a3a8b5;
+  --ff-ink-3: #6b7180;
+  --ff-accent: #8b8cff;
+  --ff-accent-strong: #6d6ef7;
+  --ff-accent-ink: #ffffff;
+  --ff-warn: #f2b84b;
+  --ff-danger: #f47174;
+  --ff-glow: rgb(109 110 247 / 0.28);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ff-canvas: #f6f6f9;
+    --ff-surface: #ffffff;
+    --ff-surface-2: #f1f2f6;
+    --ff-surface-3: #e6e8ee;
+    --ff-line: rgb(15 18 30 / 0.08);
+    --ff-line-strong: rgb(15 18 30 / 0.14);
+    --ff-ink: #12141b;
+    --ff-ink-2: #545a69;
+    --ff-ink-3: #8a90a0;
+    --ff-accent: #5b5cf0;
+    --ff-accent-strong: #4b4ce0;
+    --ff-warn: #b7791f;
+    --ff-danger: #d64545;
+    --ff-glow: rgb(91 92 240 / 0.16);
+  }
+}
+
+@theme inline {
+  --font-sans:
+    'Inter Variable', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui,
+    sans-serif;
+
+  --color-canvas: var(--ff-canvas);
+  --color-surface: var(--ff-surface);
+  --color-surface-2: var(--ff-surface-2);
+  --color-surface-3: var(--ff-surface-3);
+  --color-line: var(--ff-line);
+  --color-line-strong: var(--ff-line-strong);
+  --color-ink: var(--ff-ink);
+  --color-ink-2: var(--ff-ink-2);
+  --color-ink-3: var(--ff-ink-3);
+  --color-accent: var(--ff-accent);
+  --color-accent-strong: var(--ff-accent-strong);
+  --color-accent-ink: var(--ff-accent-ink);
+  --color-warn: var(--ff-warn);
+  --color-danger: var(--ff-danger);
+  --color-glow: var(--ff-glow);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-rise: rise 420ms var(--ease-out-soft) both;
+  --animate-fade: fade 240ms var(--ease-out-soft) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  html {
+    font-feature-settings:
+      'cv11' 1,
+      'ss01' 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
